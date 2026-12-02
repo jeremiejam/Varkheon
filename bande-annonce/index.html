@@ -1,124 +1,119 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09090c">
 <title>Varkheon — Les Veilleurs de la Flamme</title>
 <style>
-:root{color-scheme:dark;--red:#a51e26;--silver:#c5c6ca;--muted:#a3a0a0}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;background:#07070a}
-body{margin:0;background:#07070a;color:#e8e5e1;font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
-#backdrop{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,rgba(5,6,10,.42),rgba(5,5,8,.92)),url("assets/images/var-kheon.svg") center 25%/cover no-repeat;transform:scale(1.04);animation:drift 36s ease-in-out infinite alternate}
-#scene{position:fixed;inset:0;z-index:-2;opacity:0;background:center/cover no-repeat;mix-blend-mode:screen;transition:opacity 1.8s ease;pointer-events:none}
-#scene.visible{opacity:.42}
-.story-block{scroll-margin-top:100px}
-#backdrop:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 10%,rgba(0,0,0,.7) 100%)}
-@keyframes drift{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.12) translateY(-1.5%)}}
-#embers{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.ember{position:absolute;bottom:-20px;width:3px;height:3px;border-radius:50%;background:#ff6b36;box-shadow:0 0 10px 3px #a3261c;opacity:0;animation:rise var(--dur) linear infinite;left:var(--x);animation-delay:var(--delay)}
-@keyframes rise{0%{transform:translate3d(0,0,0) scale(.5);opacity:0}15%{opacity:.7}85%{opacity:.5}100%{transform:translate3d(var(--sway),-110vh,0) scale(1.3);opacity:0}}
-header{min-height:100svh;display:grid;place-items:center;text-align:center;padding:5rem 1.5rem;position:relative}
-.kicker{letter-spacing:.42em;text-transform:uppercase;font:600 .72rem/1.5 system-ui,sans-serif;color:#c9a7a0}
-h1{font-size:clamp(3.3rem,10vw,8rem);letter-spacing:.12em;margin:.2em 0;text-shadow:0 0 32px #8f151d,0 5px 25px #000;font-weight:500}
-.subtitle{letter-spacing:.22em;text-transform:uppercase;color:#d4d0ca;font: .82rem/1.8 system-ui,sans-serif}
-.motto{font-style:italic;font-size:clamp(1rem,2.2vw,1.35rem);color:#c7c0bb;margin:2.5rem auto;max-width:45rem}
-.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);font: .68rem system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#b7a9a4;animation:pulse 2.5s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.controls{position:sticky;top:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:.65rem;flex-wrap:wrap;padding:.8rem 1rem;background:rgba(7,7,10,.88);backdrop-filter:blur(12px);border-block:1px solid rgba(180,130,120,.2)}
-button,select{background:#171417;color:#e8e2dc;border:1px solid #665052;border-radius:3px;padding:.65rem .9rem;font: .78rem system-ui,sans-serif}
-button{cursor:pointer;letter-spacing:.08em;text-transform:uppercase}
-button:hover{background:#302025;border-color:#a44b4e}
-select{max-width:13rem}
-#status{font: .72rem system-ui,sans-serif;color:#b9a8a2;min-width:8rem;text-align:center}
-main{width:min(850px,calc(100% - 2rem));margin:0 auto;padding:5rem 0 8rem}
-#story{font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.95}
-.story-block{margin:0 0 1.4rem;opacity:.88;transition:opacity 1.2s ease,text-shadow 1.2s ease}
-.story-block.active{opacity:1;text-shadow:0 0 18px rgba(173,43,43,.22)}
-.story-block.chapter{margin:5rem 0 2.5rem;padding:1.5rem 0;border-block:1px solid rgba(171,93,85,.35);text-align:center;color:#e1c5b9;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.35;letter-spacing:.06em}
-.story-block.subheading{margin:3rem 0 1rem;color:#d8b8ac;font-size:1.45rem}
-.story-block.quote{border-left:2px solid #9c3438;padding:.5rem 1.2rem;color:#c9b9b2;font-style:italic}
-.story-block.list{padding-left:1.4rem;color:#d1c8c2}
-.story-block strong{color:#f0d7ca}
-.story-block em{color:#c6aaa0}
-hr.ornament{border:0;text-align:center;margin:4rem 0;color:#a94a4b}
-hr.ornament:after{content:"✦  ✦  ✦"}
-footer{text-align:center;padding:5rem 1rem 7rem;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#c5b9b1}
-footer .final{font-size:clamp(1.6rem,4vw,2.8rem);color:#ead5c9;line-height:1.5}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+:root{color-scheme:dark;--red:#a51e26;--silver:#c5c6ca}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 5%,#281316 0,#0b0a0d 48%,#050507 100%);color:#e8e2dc;font-family:Georgia,"Times New Roman",serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background:radial-gradient(circle at 15% 80%,#a3261c 0 1px,transparent 2px),radial-gradient(circle at 80% 60%,#a3261c 0 1px,transparent 2px);background-size:120px 140px,170px 190px}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;padding:1rem;background:#09090ceF;border-bottom:1px solid #633238;backdrop-filter:blur(12px)}
+a{color:#d8b7aa;text-decoration:none}a:hover{color:#fff}
+nav a{font: .75rem system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:.4rem .7rem}
+header{text-align:center;min-height:55vh;display:grid;place-content:center;padding:5rem 1.2rem 3rem}
+.kicker{font: .7rem system-ui,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#c79b91}
+h1{font-size:clamp(3.2rem,10vw,7rem);font-weight:500;letter-spacing:.14em;margin:.22em 0;text-shadow:0 0 30px #8f151d}
+.subtitle{font: .8rem system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#c9c1bb}
+.motto{font-size:clamp(1.05rem,2.4vw,1.4rem);font-style:italic;line-height:1.7;color:#c9b9b2;max-width:42rem;margin:2rem auto 0}
+main{width:min(850px,calc(100% - 2rem));margin:0 auto;padding:2rem 0 7rem}
+.audio-panel{border:1px solid #704047;background:linear-gradient(135deg,#211518,#100e12);padding:1.5rem;margin:0 auto 4rem;box-shadow:0 15px 55px #0008}
+.audio-title{text-align:center;text-transform:uppercase;letter-spacing:.2em;font: .75rem system-ui,sans-serif;color:#d5b4aa;margin:0 0 1rem}
+audio{display:block;width:100%;accent-color:#a51e26}
+.hint{text-align:center;color:#a99b96;font: .75rem/1.6 system-ui,sans-serif;margin:1rem 0 0}
+#transcript{font-size:clamp(1.05rem,2vw,1.22rem);line-height:1.95}
+h2{text-align:center;font-size:clamp(1.5rem,4vw,2.25rem);font-weight:400;letter-spacing:.08em;color:#e0c3b7;margin:4rem 0 2rem;padding:1.3rem 0;border-block:1px solid #704047}
+p{margin:0 0 1.15rem}blockquote{border-left:2px solid #a43c42;padding:.5rem 1.2rem;color:#d3bdb4;font-style:italic;margin:1.5rem 0}
+footer{text-align:center;padding:3rem 1rem 6rem;color:#b9aaa3;background:#050507}
+footer strong{display:block;color:#ead5c9;font-size:clamp(1.4rem,4vw,2.4rem);font-weight:400;line-height:1.6}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div id="backdrop" aria-hidden="true"></div><div id="scene" aria-hidden="true"></div><div id="embers" aria-hidden="true"></div>
-<header id="opening">
-  <div>
-    <div class="kicker">Chronique d'une garde oubliée · Royaume d'Alidhan</div>
-    <h1>VARKHEON</h1>
-    <div class="subtitle">Les Veilleurs de la Flamme</div>
-    <p class="motto">« Nous ne sommes pas les héros du royaume.<br>Nous sommes ce que le royaume a enterré pour ne pas avoir à le regarder. »</p>
-  </div>
-  <div class="scroll-hint">Faites défiler pour entrer dans la chronique ↓</div>
+<nav><a href="./">La bande-annonce</a><a href="../chroniques/">Le LORE intégral</a></nav>
+<header>
+<div class="kicker">Chronique d'une garde oubliée · Royaume d'Alidhan</div>
+<h1>VARKHEON</h1>
+<div class="subtitle">Les Veilleurs de la Flamme</div>
+<p class="motto">« Nous ne sommes pas les héros du royaume.<br>Nous sommes ce que le royaume a enterré pour ne pas avoir à le regarder. »</p>
 </header>
-<nav class="controls" aria-label="Commandes de lecture">
-  <button id="read">▶ Démarrer</button><button id="pause">Ⅱ Pause</button><button id="resume">▶ Reprendre</button><button id="top">↟ Recommencer</button>
-  <label for="voice" style="font: .72rem system-ui,sans-serif;color:#c4b5ae">Voix</label><select id="voice"><option value="">Voix française disponible</option></select>
-  <label for="speed" style="font: .72rem system-ui,sans-serif;color:#c4b5ae">Défilement</label><select id="speed"><option value="18">Lent</option><option value="30" selected>Normal</option><option value="45">Rapide</option></select>
-  <label for="chapters" style="font: .72rem system-ui,sans-serif;color:#c4b5ae">Chapitre</label><select id="chapters"><option value="">Aller à un chapitre…</option></select>
-  <span id="status" aria-live="polite">Chronique prête · narration synchronisée</span>
-</nav>
-<main><article id="story" aria-live="off"><p>Chargement de la chronique…</p></article></main>
-<footer><div class="final">Varkheon ne plie pas.<br>Varkheon ne trahit pas.<br>Varkheon veille.</div><p>Pour Galoregor. Pour Alidhan. Pour la Couronne.</p></footer>
-<script>
-const story=document.getElementById('story'),statusEl=document.getElementById('status'),voiceSelect=document.getElementById('voice');
-let blocks=[],scrolling=false,scrollFrame=0,lastTime=0,rate=30,speechIndex=0,speaking=false,paused=false;
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function inline(s){return escapeHtml(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');}
-function render(md){
- const lines=md.replace(/\r/g,'').split('\n');let html='',list=false;
- for(const raw of lines){
-  const line=raw.trim();
-  if(line.startsWith('- ')){if(!list){html+='<ul>';list=true;}html+='<li class="story-block list">'+inline(line.slice(2))+'</li>';continue;}
-  if(list){html+='</ul>';list=false;}
-  if(!line){continue;}
-  if(line==='---'){html+='<hr class="ornament">';continue;}
-  if(line.startsWith('# ')){html+='<h2 class="story-block chapter">'+inline(line.replace(/^#\s+/,''))+'</h2>';continue;}
-  if(line.startsWith('## ')){html+='<h3 class="story-block subheading">'+inline(line.replace(/^##\s+/,''))+'</h3>';continue;}
-  if(line.startsWith('> ')){html+='<blockquote class="story-block quote">'+inline(line.slice(2))+'</blockquote>';continue;}
-  html+='<p class="story-block">'+inline(line)+'</p>';
- }
- if(list)html+='</ul>';story.innerHTML=html;blocks=[...story.querySelectorAll('.story-block')];
- const chapterSelect=document.getElementById('chapters');chapterSelect.innerHTML='<option value="">Aller à un chapitre…</option>';
- blocks.forEach((b,i)=>{if(b.classList.contains('chapter')){const o=document.createElement('option');o.value=String(i);o.textContent=b.innerText;chapterSelect.appendChild(o);}});
-}
-async function load(){try{const r=await fetch('./texte_original.txt');if(!r.ok)throw Error('HTTP '+r.status);render(await r.text());statusEl.textContent='Texte intégral chargé';}catch(e){statusEl.textContent='Impossible de charger texte_original.txt';story.innerHTML='<p>Le fichier texte_original.txt doit se trouver dans le même dossier que cette page.</p>';}}
-function setupVoices(){if(!('speechSynthesis'in window)){voiceSelect.innerHTML='<option>Voix non prise en charge</option>';return;}const voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('fr'));voiceSelect.innerHTML='';voices.forEach((v,i)=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';voiceSelect.appendChild(o);});if(!voices.length){const o=document.createElement('option');o.textContent='Aucune voix française détectée';voiceSelect.appendChild(o);}}
-if('speechSynthesis'in window){setupVoices();speechSynthesis.onvoiceschanged=setupVoices;}
-function setScene(text){
- const scene=document.getElementById('scene');let file='';
- if(/TUNNELS|TRAHISON|MORVANE/i.test(text))file='scene-tunnels.svg';
- else if(/FORGES|RÉVEIL DES FORGES|CENDRES/i.test(text))file='scene-forges.svg';
- else if(/BASTION|REFUGE|TROIS VEILLES|VISAGES/i.test(text))file='scene-bastion.svg';
- else if(/SERMENT|DEVIS|COUTUMES|CE QUE NOUS SOMMES|CHRONIQUES À VENIR/i.test(text))file='scene-serment.svg';
- if(file){scene.style.backgroundImage='url("assets/images/'+file+'")';scene.classList.add('visible');}
- else scene.classList.remove('visible');
-}
-function highlight(i){blocks.forEach((b,j)=>b.classList.toggle('active',j===i));if(blocks[i]){if(blocks[i].classList.contains('chapter'))setScene(blocks[i].innerText);blocks[i].scrollIntoView({behavior:'smooth',block:'center'});}}
-function speakNext(){if(!speaking||paused)return;if(speechIndex>=blocks.length){speaking=false;statusEl.textContent='Narration terminée';return;}const el=blocks[speechIndex];highlight(speechIndex);const text=el.innerText.trim();speechIndex++;if(!text){speakNext();return;}
- // Découpe les longs paragraphes en phrases pour limiter les coupures de la synthèse vocale.
- const sentences=text.match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g)||[text];let part=0;
- const speakPart=()=>{if(!speaking||paused)return;if(part>=sentences.length){speakNext();return;}const u=new SpeechSynthesisUtterance(sentences[part++].trim());u.lang='fr-FR';u.rate=.82;u.pitch=.62;const selected=speechSynthesis.getVoices().find(v=>v.name===voiceSelect.value);if(selected)u.voice=selected;u.onend=()=>{if(speaking&&!paused)speakPart();};u.onerror=()=>{if(speaking&&!paused)speakPart();};speechSynthesis.speak(u);};
- speakPart();statusEl.textContent='Narration · '+speechIndex+'/'+blocks.length;}
-function stopSpeech(){speaking=false;paused=false;if('speechSynthesis'in window)speechSynthesis.cancel();}
-function scrollLoop(t){if(!scrolling)return;if(!lastTime)lastTime=t;const dt=Math.min(50,t-lastTime);lastTime=t;window.scrollBy(0,rate*dt/1000);if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4){scrolling=false;statusEl.textContent='Fin du défilement';return;}scrollFrame=requestAnimationFrame(scrollLoop);}
-function startScroll(){if(scrolling)return;scrolling=true;lastTime=0;rate=Number(document.getElementById('speed').value);scrollFrame=requestAnimationFrame(scrollLoop);}
-document.getElementById('read').addEventListener('click',()=>{if(!blocks.length)return;stopSpeech();speechIndex=0;speaking=true;speakNext();});
-document.getElementById('pause').addEventListener('click',()=>{scrolling=false;cancelAnimationFrame(scrollFrame);paused=true;if('speechSynthesis'in window)speechSynthesis.pause();statusEl.textContent='Lecture en pause';});
-document.getElementById('resume').addEventListener('click',()=>{if(paused){paused=false;scrolling=true;lastTime=0;scrollFrame=requestAnimationFrame(scrollLoop);if('speechSynthesis'in window)speechSynthesis.resume();statusEl.textContent='Narration reprise';}});
-document.getElementById('top').addEventListener('click',()=>{scrolling=false;cancelAnimationFrame(scrollFrame);stopSpeech();speechIndex=0;window.scrollTo({top:0,behavior:'smooth'});statusEl.textContent='Chronique prête';});
-document.getElementById('speed').addEventListener('change',e=>rate=Number(e.target.value));
-document.getElementById('chapters').addEventListener('change',e=>{const i=Number(e.target.value);if(e.target.value!==''&&blocks[i]){stopSpeech();speechIndex=i;highlight(i);statusEl.textContent='Chapitre sélectionné';e.target.value='';}});
-for(let i=0;i<55;i++){const e=document.createElement('i');e.className='ember';e.style.setProperty('--x',Math.random()*100+'%');e.style.setProperty('--dur',(12+Math.random()*22)+'s');e.style.setProperty('--delay',(-Math.random()*30)+'s');e.style.setProperty('--sway',(Math.random()*140-70)+'px');document.getElementById('embers').appendChild(e);}
-load();
-</script>
+<main>
+<section class="audio-panel" aria-label="Narration audio">
+<p class="audio-title">Écouter la chronique — voix des Veilleurs</p>
+<audio controls preload="metadata">
+<source src="./heygen-voice-feodore-atkin-une-voix-parfaite-pour-evil-le-chat-nous-ne-sommes-pas-les.mp3" type="audio/mpeg">
+Votre navigateur ne prend pas en charge la lecture audio.
+</audio>
+<p class="hint">Lancez la lecture pour entendre la voix off. Le texte de la chronique est reproduit ci-dessous.</p>
+</section>
+<article id="transcript">
+<h2>La chronique</h2>
+<p>Bien avant que les royaumes ne se déchirent, dans les montagnes de Kheon, brûlait une flamme que rien ne pouvait éteindre.</p>
+<p>Autour d'elle fut fondé un ordre. Un ordre lié par un serment plus ancien que la Couronne elle-même.</p>
+<p>Ils furent appelés Varkheon.</p>
+<p>Leur mission était simple : protéger le souverain, préserver la Flamme et défendre Alidhan, même au prix de leur propre existence.</p>
+<p>Mais les royaumes ne tombent pas toujours sous les coups de leurs ennemis. Parfois, ils s'effondrent sous les trahisons de ceux qui prétendent les servir.</p>
+
+<h2>La Guerre</h2>
+<p>Lorsque Mandural mourut, ses deux fils se disputèrent le trône.</p>
+<p>Kaldrass fut écarté. Galoregor prit la Couronne.</p>
+<p>Le royaume se divisa. Les Royalistes, les Exilés et le Cartel se dressèrent les uns contre les autres. Huit années de guerre commencèrent.</p>
+<p>Varkheon choisit de défendre la Couronne.</p>
+<p>Sous le commandement d'Aldric Var, les Veilleurs combattirent dans l'ombre, protégeant les portes, neutralisant les menaces et soutenant les armées royalistes.</p>
+<p>Ils n'étaient pas les plus nombreux. Ils n'avaient jamais eu besoin de l'être.</p>
+<p>Car leur véritable force résidait dans leur fraternité.</p>
+<p>Un frère tombait, un autre prenait sa place. Une ligne cédait, les survivants se regroupaient. Tant qu'un seul Veilleur tenait debout, le serment vivait encore.</p>
+
+<h2>La Trahison</h2>
+<p>Puis vint la Nuit des Tunnels.</p>
+<p>Alors que Nedmor résistait aux assauts ennemis, Cassian de Morvane ouvrit la Porte de Cendre.</p>
+<p>L'ennemi était déjà à l'intérieur.</p>
+<p>Aldric Var tomba. Les défenseurs furent massacrés. La capitale brûla.</p>
+<p>Galoregor dut fuir.</p>
+<p>Ysolde, dernière survivante de cette nuit, conduisit le roi jusqu'aux profondeurs de la cité.</p>
+<p>Dans une crypte, il lui remit le Sceau de Kheon.</p>
+<p>Et prononça ces mots :</p>
+<blockquote>« Vivez dans l'ombre. Gardez la Flamme. Attendez mon appel. »</blockquote>
+<p>Vingt-sept Veilleurs jurèrent.</p>
+<p>Leur ordre fut officiellement déclaré mort. Leurs noms furent effacés des registres. Le Bastion fut scellé. Et le royaume oublia ceux qui l'avaient défendu.</p>
+
+<h2>Le Silence</h2>
+<p>Pendant huit longues années, Varkheon disparut.</p>
+<p>Dans les montagnes, les forges s'éteignirent. Les bannières furent pliées. Les morts furent honorés.</p>
+<p>Mais les Veilleurs n'abandonnèrent jamais leur serment.</p>
+<p>Depuis Var-Kheon, ils observèrent le royaume sombrer dans les intrigues et les divisions.</p>
+<p>Morvane gravit les marches du pouvoir. Les Exilés se renforcèrent. Les anciennes alliances se brisèrent.</p>
+<p>Et la Flamme commença à faiblir.</p>
+
+<h2>Le Réveil</h2>
+<p>Puis, une nuit, un jeune aspirant nommé Aubin Corvin arriva aux portes du Bastion.</p>
+<p>Il portait le Sceau de Kheon.</p>
+<p>Le dernier appel du roi venait d'être prononcé.</p>
+<p>Dans les profondeurs de la montagne, les forges se rallumèrent. Les bannières noires et argent furent déployées. Les noms des morts résonnèrent une dernière fois dans les couloirs.</p>
+<p>Et Ysolde prit la parole :</p>
+<blockquote>« Le Silence est brisé. La Veille recommence. Varkheon veille. »</blockquote>
+<p>Les survivants répondirent :</p>
+<blockquote>« Nous sommes déjà morts. »</blockquote>
+<p>Les portes de Var-Kheon s'ouvrirent.</p>
+<p>Varkheon revenait.</p>
+<p>Mais le royaume qui l'attendait n'était plus celui qu'il avait quitté.</p>
+<p>Morvane détenait toujours le pouvoir. Les Exilés marchaient vers Nedmor. Les Faucons, anciens Veilleurs devenus ennemis, n'avaient pas oublié leur exil.</p>
+<p>Et dans l'ombre, les secrets de la Flamme attendaient encore d'être révélés.</p>
+
+<h2>Nous sommes Varkheon</h2>
+<p>Nous sommes les mains de la Couronne.</p>
+<p>Les portes que l'on ferme.</p>
+<p>Les lames qui frappent dans l'ombre.</p>
+<p>Les gardes qui tiennent lorsque les autres fuient.</p>
+<p>Nous ne revenons pas pour la gloire. Ni pour l'or.</p>
+<p>Nous revenons parce que nous n'avons pas le droit de rester morts.</p>
+<p>Nous sommes les Veilleurs de la Flamme.</p>
+<p>Le bouclier de la Couronne. Le fer du Royaume. La mémoire d'Alidhan.</p>
+<blockquote>Pour Galoregor.<br>Pour Alidhan.<br>Pour la Couronne.</blockquote>
+<p><strong>Varkheon ne plie pas.<br>Varkheon ne trahit pas.<br>Varkheon veille.</strong></p>
+<blockquote>Que les vivants prient.<br>Nous sommes les morts.</blockquote>
+</article>
+</main>
+<footer><strong>Varkheon ne plie pas.<br>Varkheon ne trahit pas.<br>Varkheon veille.</strong><p>Pour Galoregor. Pour Alidhan. Pour la Couronne.</p><a href="../chroniques/">Découvrir le LORE complet →</a></footer>
 </body></html>
