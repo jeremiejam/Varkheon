@@ -11,6 +11,9 @@
 html{scroll-behavior:smooth;background:#07070a}
 body{margin:0;background:#07070a;color:#e8e5e1;font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
 #backdrop{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,rgba(5,6,10,.42),rgba(5,5,8,.92)),url("assets/images/var-kheon.svg") center 25%/cover no-repeat;transform:scale(1.04);animation:drift 36s ease-in-out infinite alternate}
+#scene{position:fixed;inset:0;z-index:-2;opacity:0;background:center/cover no-repeat;mix-blend-mode:screen;transition:opacity 1.8s ease;pointer-events:none}
+#scene.visible{opacity:.42}
+.story-block{scroll-margin-top:100px}
 #backdrop:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 10%,rgba(0,0,0,.7) 100%)}
 @keyframes drift{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.12) translateY(-1.5%)}}
 #embers{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -47,7 +50,7 @@ footer .final{font-size:clamp(1.6rem,4vw,2.8rem);color:#ead5c9;line-height:1.5}
 </style>
 </head>
 <body>
-<div id="backdrop" aria-hidden="true"></div><div id="embers" aria-hidden="true"></div>
+<div id="backdrop" aria-hidden="true"></div><div id="scene" aria-hidden="true"></div><div id="embers" aria-hidden="true"></div>
 <header id="opening">
   <div>
     <div class="kicker">Chronique d'une garde oubliée · Royaume d'Alidhan</div>
@@ -61,7 +64,7 @@ footer .final{font-size:clamp(1.6rem,4vw,2.8rem);color:#ead5c9;line-height:1.5}
   <button id="read">▶ Narration</button><button id="pause">Ⅱ Pause</button><button id="top">↟ Recommencer</button>
   <label for="voice" style="font: .72rem system-ui,sans-serif;color:#c4b5ae">Voix</label><select id="voice"><option value="">Voix française disponible</option></select>
   <label for="speed" style="font: .72rem system-ui,sans-serif;color:#c4b5ae">Défilement</label><select id="speed"><option value="18">Lent</option><option value="30" selected>Normal</option><option value="45">Rapide</option></select>
-  <span id="status" aria-live="polite">Chronique prête</span>
+  <span id="status" aria-live="polite">Chronique prête · narration synchronisée</span>
 </nav>
 <main><article id="story" aria-live="off"><p>Chargement de la chronique…</p></article></main>
 <footer><div class="final">Varkheon ne plie pas.<br>Varkheon ne trahit pas.<br>Varkheon veille.</div><p>Pour Galoregor. Pour Alidhan. Pour la Couronne.</p></footer>
@@ -88,12 +91,21 @@ function render(md){
 async function load(){try{const r=await fetch('./texte_original.txt');if(!r.ok)throw Error('HTTP '+r.status);render(await r.text());statusEl.textContent='Texte intégral chargé';}catch(e){statusEl.textContent='Impossible de charger texte_original.txt';story.innerHTML='<p>Le fichier texte_original.txt doit se trouver dans le même dossier que cette page.</p>';}}
 function setupVoices(){if(!('speechSynthesis'in window)){voiceSelect.innerHTML='<option>Voix non prise en charge</option>';return;}const voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('fr'));voiceSelect.innerHTML='';voices.forEach((v,i)=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';voiceSelect.appendChild(o);});if(!voices.length){const o=document.createElement('option');o.textContent='Aucune voix française détectée';voiceSelect.appendChild(o);}}
 if('speechSynthesis'in window){setupVoices();speechSynthesis.onvoiceschanged=setupVoices;}
-function highlight(i){blocks.forEach((b,j)=>b.classList.toggle('active',j===i));if(blocks[i])blocks[i].scrollIntoView({behavior:'smooth',block:'center'});}
+function setScene(text){
+ const scene=document.getElementById('scene');let file='';
+ if(/TUNNELS|TRAHISON|MORVANE/i.test(text))file='scene-tunnels.svg';
+ else if(/FORGES|RÉVEIL DES FORGES|CENDRES/i.test(text))file='scene-forges.svg';
+ else if(/BASTION|REFUGE|TROIS VEILLES|VISAGES/i.test(text))file='scene-bastion.svg';
+ else if(/SERMENT|DEVIS|COUTUMES|CE QUE NOUS SOMMES|CHRONIQUES À VENIR/i.test(text))file='scene-serment.svg';
+ if(file){scene.style.backgroundImage='url("assets/images/'+file+'")';scene.classList.add('visible');}
+ else scene.classList.remove('visible');
+}
+function highlight(i){blocks.forEach((b,j)=>b.classList.toggle('active',j===i));if(blocks[i]){if(blocks[i].classList.contains('chapter'))setScene(blocks[i].innerText);blocks[i].scrollIntoView({behavior:'smooth',block:'center'});}}
 function speakNext(){if(!speaking||speechIndex>=blocks.length){speaking=false;statusEl.textContent='Narration terminée';return;}const el=blocks[speechIndex];highlight(speechIndex);const text=el.innerText.trim();speechIndex++;if(!text){speakNext();return;}const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=.82;u.pitch=.62;const selected=speechSynthesis.getVoices().find(v=>v.name===voiceSelect.value);if(selected)u.voice=selected;u.onend=()=>{if(speaking)speakNext();};u.onerror=()=>{if(speaking)speakNext();};speechSynthesis.speak(u);statusEl.textContent='Narration · '+speechIndex+'/'+blocks.length;}
 function stopSpeech(){speaking=false;if('speechSynthesis'in window)speechSynthesis.cancel();}
 function scrollLoop(t){if(!scrolling)return;if(!lastTime)lastTime=t;const dt=Math.min(50,t-lastTime);lastTime=t;window.scrollBy(0,rate*dt/1000);if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4){scrolling=false;statusEl.textContent='Fin du défilement';return;}scrollFrame=requestAnimationFrame(scrollLoop);}
 function startScroll(){if(scrolling)return;scrolling=true;lastTime=0;rate=Number(document.getElementById('speed').value);scrollFrame=requestAnimationFrame(scrollLoop);}
-document.getElementById('read').addEventListener('click',()=>{if(!blocks.length)return;stopSpeech();speechIndex=0;speaking=true;startScroll();speakNext();});
+document.getElementById('read').addEventListener('click',()=>{if(!blocks.length)return;stopSpeech();speechIndex=0;speaking=true;speakNext();});
 document.getElementById('pause').addEventListener('click',()=>{scrolling=false;cancelAnimationFrame(scrollFrame);stopSpeech();statusEl.textContent='Lecture en pause';});
 document.getElementById('top').addEventListener('click',()=>{scrolling=false;cancelAnimationFrame(scrollFrame);stopSpeech();speechIndex=0;window.scrollTo({top:0,behavior:'smooth'});statusEl.textContent='Chronique prête';});
 document.getElementById('speed').addEventListener('change',e=>rate=Number(e.target.value));
