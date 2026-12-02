@@ -64,13 +64,14 @@ footer .final{font-size:clamp(1.6rem,4vw,2.8rem);color:#ead5c9;line-height:1.5}
   <button id="read">▶ Narration</button><button id="pause">Ⅱ Pause</button><button id="top">↟ Recommencer</button>
   <label for="voice" style="font: .72rem system-ui,sans-serif;color:#c4b5ae">Voix</label><select id="voice"><option value="">Voix française disponible</option></select>
   <label for="speed" style="font: .72rem system-ui,sans-serif;color:#c4b5ae">Défilement</label><select id="speed"><option value="18">Lent</option><option value="30" selected>Normal</option><option value="45">Rapide</option></select>
+  <label for="chapters" style="font: .72rem system-ui,sans-serif;color:#c4b5ae">Chapitre</label><select id="chapters"><option value="">Aller à un chapitre…</option></select>
   <span id="status" aria-live="polite">Chronique prête · narration synchronisée</span>
 </nav>
 <main><article id="story" aria-live="off"><p>Chargement de la chronique…</p></article></main>
 <footer><div class="final">Varkheon ne plie pas.<br>Varkheon ne trahit pas.<br>Varkheon veille.</div><p>Pour Galoregor. Pour Alidhan. Pour la Couronne.</p></footer>
 <script>
 const story=document.getElementById('story'),statusEl=document.getElementById('status'),voiceSelect=document.getElementById('voice');
-let blocks=[],scrolling=false,scrollFrame=0,lastTime=0,rate=30,speechIndex=0,speaking=false;
+let blocks=[],scrolling=false,scrollFrame=0,lastTime=0,rate=30,speechIndex=0,speaking=false,paused=false;
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function inline(s){return escapeHtml(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');}
 function render(md){
@@ -87,6 +88,8 @@ function render(md){
   html+='<p class="story-block">'+inline(line)+'</p>';
  }
  if(list)html+='</ul>';story.innerHTML=html;blocks=[...story.querySelectorAll('.story-block')];
+ const chapterSelect=document.getElementById('chapters');chapterSelect.innerHTML='<option value="">Aller à un chapitre…</option>';
+ blocks.forEach((b,i)=>{if(b.classList.contains('chapter')){const o=document.createElement('option');o.value=String(i);o.textContent=b.innerText;chapterSelect.appendChild(o);}});
 }
 async function load(){try{const r=await fetch('./texte_original.txt');if(!r.ok)throw Error('HTTP '+r.status);render(await r.text());statusEl.textContent='Texte intégral chargé';}catch(e){statusEl.textContent='Impossible de charger texte_original.txt';story.innerHTML='<p>Le fichier texte_original.txt doit se trouver dans le même dossier que cette page.</p>';}}
 function setupVoices(){if(!('speechSynthesis'in window)){voiceSelect.innerHTML='<option>Voix non prise en charge</option>';return;}const voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('fr'));voiceSelect.innerHTML='';voices.forEach((v,i)=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';voiceSelect.appendChild(o);});if(!voices.length){const o=document.createElement('option');o.textContent='Aucune voix française détectée';voiceSelect.appendChild(o);}}
@@ -101,14 +104,20 @@ function setScene(text){
  else scene.classList.remove('visible');
 }
 function highlight(i){blocks.forEach((b,j)=>b.classList.toggle('active',j===i));if(blocks[i]){if(blocks[i].classList.contains('chapter'))setScene(blocks[i].innerText);blocks[i].scrollIntoView({behavior:'smooth',block:'center'});}}
-function speakNext(){if(!speaking||speechIndex>=blocks.length){speaking=false;statusEl.textContent='Narration terminée';return;}const el=blocks[speechIndex];highlight(speechIndex);const text=el.innerText.trim();speechIndex++;if(!text){speakNext();return;}const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=.82;u.pitch=.62;const selected=speechSynthesis.getVoices().find(v=>v.name===voiceSelect.value);if(selected)u.voice=selected;u.onend=()=>{if(speaking)speakNext();};u.onerror=()=>{if(speaking)speakNext();};speechSynthesis.speak(u);statusEl.textContent='Narration · '+speechIndex+'/'+blocks.length;}
-function stopSpeech(){speaking=false;if('speechSynthesis'in window)speechSynthesis.cancel();}
+function speakNext(){if(!speaking||paused)return;if(speechIndex>=blocks.length){speaking=false;statusEl.textContent='Narration terminée';return;}const el=blocks[speechIndex];highlight(speechIndex);const text=el.innerText.trim();speechIndex++;if(!text){speakNext();return;}
+ // Découpe les longs paragraphes en phrases pour limiter les coupures de la synthèse vocale.
+ const sentences=text.match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g)||[text];let part=0;
+ const speakPart=()=>{if(!speaking||paused)return;if(part>=sentences.length){speakNext();return;}const u=new SpeechSynthesisUtterance(sentences[part++].trim());u.lang='fr-FR';u.rate=.82;u.pitch=.62;const selected=speechSynthesis.getVoices().find(v=>v.name===voiceSelect.value);if(selected)u.voice=selected;u.onend=()=>{if(speaking&&!paused)speakPart();};u.onerror=()=>{if(speaking&&!paused)speakPart();};speechSynthesis.speak(u);};
+ speakPart();statusEl.textContent='Narration · '+speechIndex+'/'+blocks.length;}
+function stopSpeech(){speaking=false;paused=false;if('speechSynthesis'in window)speechSynthesis.cancel();}
 function scrollLoop(t){if(!scrolling)return;if(!lastTime)lastTime=t;const dt=Math.min(50,t-lastTime);lastTime=t;window.scrollBy(0,rate*dt/1000);if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4){scrolling=false;statusEl.textContent='Fin du défilement';return;}scrollFrame=requestAnimationFrame(scrollLoop);}
 function startScroll(){if(scrolling)return;scrolling=true;lastTime=0;rate=Number(document.getElementById('speed').value);scrollFrame=requestAnimationFrame(scrollLoop);}
 document.getElementById('read').addEventListener('click',()=>{if(!blocks.length)return;stopSpeech();speechIndex=0;speaking=true;speakNext();});
-document.getElementById('pause').addEventListener('click',()=>{scrolling=false;cancelAnimationFrame(scrollFrame);stopSpeech();statusEl.textContent='Lecture en pause';});
+document.getElementById('pause').addEventListener('click',()=>{scrolling=false;cancelAnimationFrame(scrollFrame);paused=true;if('speechSynthesis'in window)speechSynthesis.pause();statusEl.textContent='Lecture en pause';});
+document.getElementById('read').addEventListener('dblclick',()=>{if(paused){paused=false;scrolling=true;lastTime=0;scrollFrame=requestAnimationFrame(scrollLoop);if('speechSynthesis'in window)speechSynthesis.resume();statusEl.textContent='Narration reprise';}});
 document.getElementById('top').addEventListener('click',()=>{scrolling=false;cancelAnimationFrame(scrollFrame);stopSpeech();speechIndex=0;window.scrollTo({top:0,behavior:'smooth'});statusEl.textContent='Chronique prête';});
 document.getElementById('speed').addEventListener('change',e=>rate=Number(e.target.value));
+document.getElementById('chapters').addEventListener('change',e=>{const i=Number(e.target.value);if(e.target.value!==''&&blocks[i]){stopSpeech();speechIndex=i;highlight(i);statusEl.textContent='Chapitre sélectionné';e.target.value='';}});
 for(let i=0;i<55;i++){const e=document.createElement('i');e.className='ember';e.style.setProperty('--x',Math.random()*100+'%');e.style.setProperty('--dur',(12+Math.random()*22)+'s');e.style.setProperty('--delay',(-Math.random()*30)+'s');e.style.setProperty('--sway',(Math.random()*140-70)+'px');document.getElementById('embers').appendChild(e);}
 load();
 </script>
