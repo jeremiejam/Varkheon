@@ -27,6 +27,20 @@ h2{text-align:center;font-size:clamp(1.5rem,4vw,2.25rem);font-weight:400;letter-
 p{margin:0 0 1.15rem}blockquote{border-left:2px solid #a43c42;padding:.5rem 1.2rem;color:#d3bdb4;font-style:italic;margin:1.5rem 0}
 footer{text-align:center;padding:3rem 1rem 6rem;color:#b9aaa3;background:#050507}
 footer strong{display:block;color:#ead5c9;font-size:clamp(1.4rem,4vw,2.4rem);font-weight:400;line-height:1.6}
+
+/* Galerie Varkheon */
+.gallery{width:min(1050px,calc(100% - 2rem));margin:0 auto 4rem;border:1px solid #704047;background:#100e12;padding:1rem;box-shadow:0 18px 55px #0009}
+.gallery-heading{text-align:center;color:#d5b4aa;text-transform:uppercase;letter-spacing:.2em;font: .75rem system-ui,sans-serif;margin:.2rem 0 1rem}
+.gallery-frame{position:relative;overflow:hidden;aspect-ratio:16/9;background:#08080b;border:1px solid #493036}
+.gallery-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.gallery-frame img.active{opacity:1}
+.gallery-caption{text-align:center;color:#d8c5bd;font: .85rem system-ui,sans-serif;letter-spacing:.08em;margin:.85rem 0}
+.gallery-controls{display:flex;align-items:center;justify-content:center;gap:.8rem;flex-wrap:wrap}
+.gallery-controls button{background:#24171b;color:#e8e2dc;border:1px solid #704047;padding:.55rem .9rem;cursor:pointer}
+.gallery-dots{display:flex;justify-content:center;gap:.45rem}
+.gallery-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #c79b91;background:transparent}
+.gallery-dots button[aria-current="true"]{background:#c79b91}
+@media(prefers-reduced-motion:reduce){.gallery-frame img{transition:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -38,6 +52,31 @@ footer strong{display:block;color:#ead5c9;font-size:clamp(1.4rem,4vw,2.4rem);fon
 <div class="subtitle">Les Veilleurs de la Flamme</div>
 <p class="motto">« Nous ne sommes pas les héros du royaume.<br>Nous sommes ce que le royaume a enterré pour ne pas avoir à le regarder. »</p>
 </header>
+
+<section class="gallery" aria-label="Galerie d'illustrations de Varkheon">
+  <p class="gallery-heading">Les visions de Varkheon</p>
+  <div class="gallery-frame">
+    <img class="active" src="./assets/images/var-kheon.svg" alt="La forteresse de Var-Kheon" loading="eager">
+    <img src="./assets/images/scene-bastion.svg" alt="Le bastion des Veilleurs" loading="lazy">
+    <img src="./assets/images/scene-forges.svg" alt="Les forges de Varkheon" loading="lazy">
+    <img src="./assets/images/scene-serment.svg" alt="Le serment des Veilleurs" loading="lazy">
+    <img src="./assets/images/scene-tunnels.svg" alt="Les tunnels de la trahison" loading="lazy">
+  </div>
+  <p class="gallery-caption" aria-live="polite">La forteresse de Var-Kheon</p>
+  <div class="gallery-controls">
+    <button type="button" class="gallery-prev" aria-label="Image précédente">← Précédent</button>
+    <div class="gallery-dots" aria-label="Choisir une illustration">
+      <button type="button" aria-label="Afficher l'image 1" aria-current="true"></button>
+      <button type="button" aria-label="Afficher l'image 2" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 3" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 4" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 5" aria-current="false"></button>
+    </div>
+    <button type="button" class="gallery-next" aria-label="Image suivante">Suivant →</button>
+    <button type="button" class="gallery-pause" aria-pressed="false">Pause</button>
+  </div>
+</section>
+
 <main>
 <section class="audio-panel" aria-label="Narration audio">
 <p class="audio-title">Écouter la chronique — voix des Veilleurs</p>
@@ -116,4 +155,30 @@ Votre navigateur ne prend pas en charge la lecture audio.
 </article>
 </main>
 <footer><strong>Varkheon ne plie pas.<br>Varkheon ne trahit pas.<br>Varkheon veille.</strong><p>Pour Galoregor. Pour Alidhan. Pour la Couronne.</p><a href="../chroniques/">Découvrir le LORE complet →</a></footer>
+
+<script>
+(()=>{
+ const gallery=document.querySelector('.gallery'); if(!gallery)return;
+ const images=[...gallery.querySelectorAll('.gallery-frame img')];
+ const dots=[...gallery.querySelectorAll('.gallery-dots button')];
+ const caption=gallery.querySelector('.gallery-caption');
+ const labels=['La forteresse de Var-Kheon','Le bastion des Veilleurs','Les forges de Varkheon','Le serment des Veilleurs','Les tunnels de la trahison'];
+ const pause=gallery.querySelector('.gallery-pause');
+ let index=0, timer=null, paused=false;
+ function show(n){index=(n+images.length)%images.length;images.forEach((img,i)=>img.classList.toggle('active',i===index));dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===index?'true':'false'));caption.textContent=labels[index];}
+ function stop(){if(timer){clearInterval(timer);timer=null;}}
+ function start(){stop();if(!paused)timer=setInterval(()=>show(index+1),6000);}
+ gallery.querySelector('.gallery-prev').addEventListener('click',()=>{show(index-1);start();});
+ gallery.querySelector('.gallery-next').addEventListener('click',()=>{show(index+1);start();});
+ dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start();}));
+ pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'Reprendre':'Pause';pause.setAttribute('aria-pressed',String(paused));if(paused)stop();else start();});
+ gallery.addEventListener('mouseenter',stop);
+ gallery.addEventListener('mouseleave',start);
+ gallery.addEventListener('focusin',stop);
+ gallery.addEventListener('focusout',start);
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;pause.textContent='Reprendre';pause.setAttribute('aria-pressed','true');}
+ start();
+})();
+</script>
+
 </body></html>
