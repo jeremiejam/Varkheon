@@ -61,7 +61,7 @@ footer .final{font-size:clamp(1.6rem,4vw,2.8rem);color:#ead5c9;line-height:1.5}
   <div class="scroll-hint">Faites défiler pour entrer dans la chronique ↓</div>
 </header>
 <nav class="controls" aria-label="Commandes de lecture">
-  <button id="read">▶ Narration</button><button id="pause">Ⅱ Pause</button><button id="top">↟ Recommencer</button>
+  <button id="read">▶ Démarrer</button><button id="pause">Ⅱ Pause</button><button id="resume">▶ Reprendre</button><button id="top">↟ Recommencer</button>
   <label for="voice" style="font: .72rem system-ui,sans-serif;color:#c4b5ae">Voix</label><select id="voice"><option value="">Voix française disponible</option></select>
   <label for="speed" style="font: .72rem system-ui,sans-serif;color:#c4b5ae">Défilement</label><select id="speed"><option value="18">Lent</option><option value="30" selected>Normal</option><option value="45">Rapide</option></select>
   <label for="chapters" style="font: .72rem system-ui,sans-serif;color:#c4b5ae">Chapitre</label><select id="chapters"><option value="">Aller à un chapitre…</option></select>
@@ -114,7 +114,7 @@ function scrollLoop(t){if(!scrolling)return;if(!lastTime)lastTime=t;const dt=Mat
 function startScroll(){if(scrolling)return;scrolling=true;lastTime=0;rate=Number(document.getElementById('speed').value);scrollFrame=requestAnimationFrame(scrollLoop);}
 document.getElementById('read').addEventListener('click',()=>{if(!blocks.length)return;stopSpeech();speechIndex=0;speaking=true;speakNext();});
 document.getElementById('pause').addEventListener('click',()=>{scrolling=false;cancelAnimationFrame(scrollFrame);paused=true;if('speechSynthesis'in window)speechSynthesis.pause();statusEl.textContent='Lecture en pause';});
-document.getElementById('read').addEventListener('dblclick',()=>{if(paused){paused=false;scrolling=true;lastTime=0;scrollFrame=requestAnimationFrame(scrollLoop);if('speechSynthesis'in window)speechSynthesis.resume();statusEl.textContent='Narration reprise';}});
+document.getElementById('resume').addEventListener('click',()=>{if(paused){paused=false;scrolling=true;lastTime=0;scrollFrame=requestAnimationFrame(scrollLoop);if('speechSynthesis'in window)speechSynthesis.resume();statusEl.textContent='Narration reprise';}});
 document.getElementById('top').addEventListener('click',()=>{scrolling=false;cancelAnimationFrame(scrollFrame);stopSpeech();speechIndex=0;window.scrollTo({top:0,behavior:'smooth'});statusEl.textContent='Chronique prête';});
 document.getElementById('speed').addEventListener('change',e=>rate=Number(e.target.value));
 document.getElementById('chapters').addEventListener('change',e=>{const i=Number(e.target.value);if(e.target.value!==''&&blocks[i]){stopSpeech();speechIndex=i;highlight(i);statusEl.textContent='Chapitre sélectionné';e.target.value='';}});
