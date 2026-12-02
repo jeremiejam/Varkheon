@@ -53,16 +53,19 @@ footer strong{display:block;color:#ead5c9;font-size:clamp(1.4rem,4vw,2.4rem);fon
 <p class="motto">« Nous ne sommes pas les héros du royaume.<br>Nous sommes ce que le royaume a enterré pour ne pas avoir à le regarder. »</p>
 </header>
 
-<section class="gallery" aria-label="Galerie d'illustrations de Varkheon">
-  <p class="gallery-heading">Les visions de Varkheon</p>
+<section class="gallery" aria-label="Galerie des huit captures de Varkheon">
+  <p class="gallery-heading">Les chroniques en images</p>
   <div class="gallery-frame">
-    <img class="active" src="./assets/images/var-kheon.svg" alt="La forteresse de Var-Kheon" loading="eager">
-    <img src="./assets/images/scene-bastion.svg" alt="Le bastion des Veilleurs" loading="lazy">
-    <img src="./assets/images/scene-forges.svg" alt="Les forges de Varkheon" loading="lazy">
-    <img src="./assets/images/scene-serment.svg" alt="Le serment des Veilleurs" loading="lazy">
-    <img src="./assets/images/scene-tunnels.svg" alt="Les tunnels de la trahison" loading="lazy">
+    <img class="active" src="./Capture%20d'%C3%A9cran%202026-12-02%20213624.png" alt="Capture de Varkheon 1 sur 8" loading="eager">
+    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213641.png" alt="Capture de Varkheon 2 sur 8" loading="lazy">
+    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213656.png" alt="Capture de Varkheon 3 sur 8" loading="lazy">
+    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213712.png" alt="Capture de Varkheon 4 sur 8" loading="lazy">
+    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213732.png" alt="Capture de Varkheon 5 sur 8" loading="lazy">
+    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213750.png" alt="Capture de Varkheon 6 sur 8" loading="lazy">
+    <img src="./Capture%20d'%C3%A9cran%202026-12f-02%20213750.png" alt="Capture de Varkheon 7 sur 8" loading="lazy">
+    <img src="./f.png" alt="Capture de Varkheon 8 sur 8" loading="lazy">
   </div>
-  <p class="gallery-caption" aria-live="polite">La forteresse de Var-Kheon</p>
+  <p class="gallery-caption" aria-live="polite">Capture 1 / 8</p>
   <div class="gallery-controls">
     <button type="button" class="gallery-prev" aria-label="Image précédente">← Précédent</button>
     <div class="gallery-dots" aria-label="Choisir une illustration">
@@ -71,6 +74,9 @@ footer strong{display:block;color:#ead5c9;font-size:clamp(1.4rem,4vw,2.4rem);fon
       <button type="button" aria-label="Afficher l'image 3" aria-current="false"></button>
       <button type="button" aria-label="Afficher l'image 4" aria-current="false"></button>
       <button type="button" aria-label="Afficher l'image 5" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 6" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 7" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 8" aria-current="false"></button>
     </div>
     <button type="button" class="gallery-next" aria-label="Image suivante">Suivant →</button>
     <button type="button" class="gallery-pause" aria-pressed="false">Pause</button>
@@ -96,20 +102,17 @@ Votre navigateur ne prend pas en charge la lecture audio.
  const images=[...gallery.querySelectorAll('.gallery-frame img')];
  const dots=[...gallery.querySelectorAll('.gallery-dots button')];
  const caption=gallery.querySelector('.gallery-caption');
- const labels=['La forteresse de Var-Kheon','Le bastion des Veilleurs','Les forges de Varkheon','Le serment des Veilleurs','Les tunnels de la trahison'];
  const pause=gallery.querySelector('.gallery-pause');
  let index=0, timer=null, paused=false;
- function show(n){index=(n+images.length)%images.length;images.forEach((img,i)=>img.classList.toggle('active',i===index));dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===index?'true':'false'));caption.textContent=labels[index];}
+ function show(n){index=(n+images.length)%images.length;images.forEach((img,i)=>img.classList.toggle('active',i===index));dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===index?'true':'false'));caption.textContent='Capture '+(index+1)+' / '+images.length;}
  function stop(){if(timer){clearInterval(timer);timer=null;}}
  function start(){stop();if(!paused)timer=setInterval(()=>show(index+1),6000);}
  gallery.querySelector('.gallery-prev').addEventListener('click',()=>{show(index-1);start();});
  gallery.querySelector('.gallery-next').addEventListener('click',()=>{show(index+1);start();});
  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start();}));
  pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'Reprendre':'Pause';pause.setAttribute('aria-pressed',String(paused));if(paused)stop();else start();});
- gallery.addEventListener('mouseenter',stop);
- gallery.addEventListener('mouseleave',start);
- gallery.addEventListener('focusin',stop);
- gallery.addEventListener('focusout',start);
+ gallery.addEventListener('mouseenter',stop); gallery.addEventListener('mouseleave',start);
+ gallery.addEventListener('focusin',stop); gallery.addEventListener('focusout',start);
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;pause.textContent='Reprendre';pause.setAttribute('aria-pressed','true');}
  start();
 })();
