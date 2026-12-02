@@ -8,10 +8,49 @@ header{text-align:center;padding:5rem 1rem 3rem}.kicker{font:.7rem system-ui,san
 main{width:min(900px,calc(100% - 2rem));margin:auto;padding:2rem 0 7rem}.tools{display:flex;justify-content:center;align-items:center;gap:.8rem;flex-wrap:wrap;margin:0 0 3rem;padding:1rem;background:#171216;border:1px solid #573238}
 input{width:min(330px,100%);padding:.7rem;background:#09090c;color:#eee;border:1px solid #665052;border-radius:2px}button{padding:.7rem 1rem;background:#24171b;color:#e8e2dc;border:1px solid #704047;cursor:pointer;font:.75rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}button:hover{background:#3a2026}
 #contents{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin-bottom:3rem}#contents a{border:1px solid #573238;padding:.45rem .7rem;font:.7rem system-ui,sans-serif;color:#cdb4aa}
-#lore{font-size:clamp(1.03rem,2vw,1.2rem);line-height:1.95}#lore h2{text-align:center;font-size:clamp(1.45rem,3.8vw,2.1rem);font-weight:400;letter-spacing:.06em;color:#e0c3b7;margin:4.5rem 0 2rem;padding:1.2rem 0;border-block:1px solid #704047}#lore h3{color:#d8b8ac;font-size:1.35rem;font-weight:400;margin:3rem 0 1rem}#lore p{margin:0 0 1.15rem}#lore blockquote{border-left:2px solid #a43c42;padding:.5rem 1.2rem;color:#d3bdb4;font-style:italic;margin:1.5rem 0}#lore ul{color:#d1c8c2;padding-left:1.6rem}#lore strong{color:#f0d7ca}#lore hr{border:0;text-align:center;margin:4rem 0}#lore hr:after{content:"✦  ✦  ✦";color:#a94a4b}#status{text-align:center;color:#b9aaa3;font:.75rem system-ui,sans-serif}footer{text-align:center;padding:3rem 1rem 6rem;color:#b9aaa3}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#lore{font-size:clamp(1.03rem,2vw,1.2rem);line-height:1.95}#lore h2{text-align:center;font-size:clamp(1.45rem,3.8vw,2.1rem);font-weight:400;letter-spacing:.06em;color:#e0c3b7;margin:4.5rem 0 2rem;padding:1.2rem 0;border-block:1px solid #704047}#lore h3{color:#d8b8ac;font-size:1.35rem;font-weight:400;margin:3rem 0 1rem}#lore p{margin:0 0 1.15rem}#lore blockquote{border-left:2px solid #a43c42;padding:.5rem 1.2rem;color:#d3bdb4;font-style:italic;margin:1.5rem 0}#lore ul{color:#d1c8c2;padding-left:1.6rem}#lore strong{color:#f0d7ca}#lore hr{border:0;text-align:center;margin:4rem 0}#lore hr:after{content:"✦  ✦  ✦";color:#a94a4b}#status{text-align:center;color:#b9aaa3;font:.75rem system-ui,sans-serif}footer{text-align:center;padding:3rem 1rem 6rem;color:#b9aaa3}
+/* Galerie Varkheon */
+.gallery{width:min(1050px,calc(100% - 2rem));margin:0 auto 4rem;border:1px solid #704047;background:#100e12;padding:1rem;box-shadow:0 18px 55px #0009}
+.gallery-heading{text-align:center;color:#d5b4aa;text-transform:uppercase;letter-spacing:.2em;font: .75rem system-ui,sans-serif;margin:.2rem 0 1rem}
+.gallery-frame{position:relative;overflow:hidden;aspect-ratio:16/9;background:#08080b;border:1px solid #493036}
+.gallery-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.gallery-frame img.active{opacity:1}
+.gallery-caption{text-align:center;color:#d8c5bd;font: .85rem system-ui,sans-serif;letter-spacing:.08em;margin:.85rem 0}
+.gallery-controls{display:flex;align-items:center;justify-content:center;gap:.8rem;flex-wrap:wrap}
+.gallery-controls button{background:#24171b;color:#e8e2dc;border:1px solid #704047;padding:.55rem .9rem;cursor:pointer}
+.gallery-dots{display:flex;justify-content:center;gap:.45rem}
+.gallery-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #c79b91;background:transparent}
+.gallery-dots button[aria-current="true"]{background:#c79b91}
+@media(prefers-reduced-motion:reduce){.gallery-frame img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head>
 <body><nav><a href="../bande-annonce/">La bande-annonce avec voix off</a><a href="./">Les chroniques intégrales</a></nav>
 <header><div class="kicker">Archives secrètes · Var-Kheon</div><h1>LES CHRONIQUES</h1><div class="subtitle">Le LORE intégral de Varkheon</div><p class="intro">L'histoire des Veilleurs de la Flamme, de leurs origines à leur retour. L'intégralité du récit, sans narration audio.</p></header>
+
+<section class="gallery" aria-label="Galerie d'illustrations de Varkheon">
+  <p class="gallery-heading">Les visions de Varkheon</p>
+  <div class="gallery-frame">
+    <img class="active" src="../bande-annonce/assets/images/var-kheon.svg" alt="La forteresse de Var-Kheon" loading="eager">
+    <img src="../bande-annonce/assets/images/scene-bastion.svg" alt="Le bastion des Veilleurs" loading="lazy">
+    <img src="../bande-annonce/assets/images/scene-forges.svg" alt="Les forges de Varkheon" loading="lazy">
+    <img src="../bande-annonce/assets/images/scene-serment.svg" alt="Le serment des Veilleurs" loading="lazy">
+    <img src="../bande-annonce/assets/images/scene-tunnels.svg" alt="Les tunnels de la trahison" loading="lazy">
+  </div>
+  <p class="gallery-caption" aria-live="polite">La forteresse de Var-Kheon</p>
+  <div class="gallery-controls">
+    <button type="button" class="gallery-prev" aria-label="Image précédente">← Précédent</button>
+    <div class="gallery-dots" aria-label="Choisir une illustration">
+      <button type="button" aria-label="Afficher l'image 1" aria-current="true"></button>
+      <button type="button" aria-label="Afficher l'image 2" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 3" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 4" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 5" aria-current="false"></button>
+    </div>
+    <button type="button" class="gallery-next" aria-label="Image suivante">Suivant →</button>
+    <button type="button" class="gallery-pause" aria-pressed="false">Pause</button>
+  </div>
+</section>
+
 <main><div class="tools"><input id="search" type="search" placeholder="Rechercher dans les chroniques…"><button id="clear">Effacer</button><button id="top">Retour en haut ↑</button></div><div id="contents" aria-label="Sommaire des chapitres"></div><p id="status">Chargement des archives…</p><article id="lore"></article></main>
 <footer><a href="../bande-annonce/">← Revenir à la bande-annonce</a><p>Varkheon ne plie pas. Varkheon ne trahit pas. Varkheon veille.</p></footer>
 <script>
@@ -22,4 +61,30 @@ function render(md){const lines=md.replace(/\r/g,'').split('\n');let html='',lis
 async function load(){try{const r=await fetch('../LORE');if(!r.ok)throw Error('HTTP '+r.status);source=await r.text();render(source);}catch(e){status.textContent='Impossible de charger le fichier LORE à la racine du dépôt.';}}
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.trim().toLocaleLowerCase('fr');if(!q){render(source);return;}const nodes=[...article.querySelectorAll('p,li,blockquote,h2,h3')];nodes.forEach(n=>{n.style.display=n.textContent.toLocaleLowerCase('fr').includes(q)?'':'none';});status.textContent='Résultats de recherche dans les chroniques';});
 document.getElementById('clear').addEventListener('click',()=>{document.getElementById('search').value='';render(source);});document.getElementById('top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));load();
-</script></body></html>
+</script>
+<script>
+(()=>{
+ const gallery=document.querySelector('.gallery'); if(!gallery)return;
+ const images=[...gallery.querySelectorAll('.gallery-frame img')];
+ const dots=[...gallery.querySelectorAll('.gallery-dots button')];
+ const caption=gallery.querySelector('.gallery-caption');
+ const labels=['La forteresse de Var-Kheon','Le bastion des Veilleurs','Les forges de Varkheon','Le serment des Veilleurs','Les tunnels de la trahison'];
+ const pause=gallery.querySelector('.gallery-pause');
+ let index=0, timer=null, paused=false;
+ function show(n){index=(n+images.length)%images.length;images.forEach((img,i)=>img.classList.toggle('active',i===index));dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===index?'true':'false'));caption.textContent=labels[index];}
+ function stop(){if(timer){clearInterval(timer);timer=null;}}
+ function start(){stop();if(!paused)timer=setInterval(()=>show(index+1),6000);}
+ gallery.querySelector('.gallery-prev').addEventListener('click',()=>{show(index-1);start();});
+ gallery.querySelector('.gallery-next').addEventListener('click',()=>{show(index+1);start();});
+ dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start();}));
+ pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'Reprendre':'Pause';pause.setAttribute('aria-pressed',String(paused));if(paused)stop();else start();});
+ gallery.addEventListener('mouseenter',stop);
+ gallery.addEventListener('mouseleave',start);
+ gallery.addEventListener('focusin',stop);
+ gallery.addEventListener('focusout',start);
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;pause.textContent='Reprendre';pause.setAttribute('aria-pressed','true');}
+ start();
+})();
+</script>
+
+</body></html>
