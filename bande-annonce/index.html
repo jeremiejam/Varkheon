@@ -51,12 +51,12 @@ audio{display:none}.note{text-align:center;color:#807a76;font:.72rem/1.6 Arial,s
 <div class="seek-row"><input class="progress" id="progress" type="range" min="0" max="1" value="0" step="0.1" aria-label="Position dans la narration"><div class="time"><span id="current">00:00</span><span id="duration">--:--</span></div></div>
 </div></section>
 <audio id="audio" preload="metadata" src="heygen-voice-feodore-atkin-une-voix-parfaite-pour-evil-le-chat-nous-ne-sommes-pas-les.mp3"></audio>
-<p class="note">Les scènes ont des durées variables selon les passages du récit. La confrontation au trône apparaît à environ 00:40. La narration originale est conservée.</p>
+<p class="note">Les scènes ont des durées variables selon les passages du récit. La confrontation au trône apparaît à 00:36, suivie de la bataille sous la pluie. La narration originale est conservée.</p>
 </main>
 <script>
 "use strict";
 /* Ordre narratif : introduction, origines, guerre, trahison, Silence, Réveil, conclusion.
-   La scène de confrontation au trône commence à 40 secondes. Les autres scènes
+   La scène de confrontation au trône commence exactement à 36 secondes. Les autres scènes
    se répartissent avec des durées variables avant et après ce repère. */
 const scenes=[
 {src:"images-v2/08_silence_cendres.png",chapter:"Introduction — ce que le royaume a enterré",caption:"Nous sommes les morts que le royaume a oubliés",weight:8},
@@ -65,10 +65,10 @@ const scenes=[
 {src:"new/Veilleurs du château au crépuscule-4 (1).png",chapter:"La garde de la Couronne",caption:"Varkheon devient le gardien des souverains",weight:7},
 {src:"images-v2/02_annees_guerre.png",chapter:"Les années de guerre",caption:"Le royaume se divise et les combats commencent",weight:11},
 {src:"new/Guerriers devant la forteresse embrumée-2 (1).png",chapter:"La fraternité royaliste",caption:"Moins nombreux, mais plus soudés",weight:9},
-{src:"new/Bataille sous la pluie et les flammes-13 (1).png",chapter:"La guerre pour Alidhan",caption:"Les Royalistes tiennent encore leurs positions",weight:9},
 {src:"images-v2/03_nuit_tunnels.png",chapter:"La Nuit des Tunnels",caption:"Les défenseurs sont acculés sous Nedmor",weight:12},
 {src:"images-v2/04_porte_cendre.png",chapter:"La trahison de Morvane",caption:"La Porte de Cendre s’ouvre de l’intérieur",weight:10},
-{src:"new/Confrontation au trône sous les bannières-12 (1).png",chapter:"La chute de la Cour",caption:"La trahison atteint le cœur du pouvoir",weight:8,fixedAt:40},
+{src:"new/Confrontation au trône sous les bannières-12 (1).png",chapter:"La chute de la Cour",caption:"La trahison atteint le cœur du pouvoir",weight:8,fixedAt:36},
+{src:"new/Bataille sous la pluie et les flammes-13 (1).png",chapter:"La guerre pour Alidhan",caption:"Les Royalistes tiennent encore leurs positions",weight:9},
 {src:"images-v2/05_siege_nedmor.png",chapter:"Nedmor tombe",caption:"La capitale est livrée aux flammes",weight:10},
 {src:"new/Bataille sous la forteresse en flammes-11 (1).png",chapter:"La Nuit des Cendres",caption:"Varkheon perd son commandant et sa place dans le royaume",weight:9},
 {src:"new/Chevalier au crépuscule devant le château en flammes-7 (1).png",chapter:"Les huit années de Silence",caption:"L’ordre disparaît aux yeux du monde",weight:10},
