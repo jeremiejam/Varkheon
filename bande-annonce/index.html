@@ -18,7 +18,7 @@ h1{font-size:clamp(3.2rem,10vw,7rem);font-weight:500;letter-spacing:.14em;margin
 .subtitle{font: .8rem system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#c9c1bb}
 .motto{font-size:clamp(1.05rem,2.4vw,1.4rem);font-style:italic;line-height:1.7;color:#c9b9b2;max-width:42rem;margin:2rem auto 0}
 main{width:min(850px,calc(100% - 2rem));margin:0 auto;padding:2rem 0 7rem}
-.audio-panel{border:1px solid #704047;background:linear-gradient(135deg,#211518,#100e12);padding:1.5rem;margin:0 auto 4rem;box-shadow:0 15px 55px #0008}
+.audio-panel{position:sticky;bottom:0;z-index:8;border:1px solid #704047;background:linear-gradient(135deg,#211518,#100e12);padding:1.5rem;margin:0 auto 4rem;box-shadow:0 15px 55px #0008}
 .audio-title{text-align:center;text-transform:uppercase;letter-spacing:.2em;font: .75rem system-ui,sans-serif;color:#d5b4aa;margin:0 0 1rem}
 audio{display:block;width:100%;accent-color:#a51e26}
 .hint{text-align:center;color:#a99b96;font: .75rem/1.6 system-ui,sans-serif;margin:1rem 0 0}
@@ -53,6 +53,18 @@ footer strong{display:block;color:#ead5c9;font-size:clamp(1.4rem,4vw,2.4rem);fon
 <p class="motto">« Nous ne sommes pas les héros du royaume.<br>Nous sommes ce que le royaume a enterré pour ne pas avoir à le regarder. »</p>
 </header>
 
+<main>
+<section class="audio-panel" aria-label="Narration audio">
+<p class="audio-title">Écouter la chronique — voix des Veilleurs</p>
+<audio controls preload="metadata">
+<source src="./Untitled.mp3" type="audio/mpeg">
+Votre navigateur ne prend pas en charge la lecture audio.
+</audio>
+<p class="hint">Les changements d’images suivent la progression de la narration. Utilise les flèches pour revoir une séquence.</p>
+</section>
+
+</main>
+
 <section class="gallery" aria-label="Galerie cinématique Varkheon">
   <p class="gallery-heading">Les chroniques en images</p>
   <div class="gallery-frame">
@@ -77,18 +89,6 @@ footer strong{display:block;color:#ead5c9;font-size:clamp(1.4rem,4vw,2.4rem);fon
     <button type="button" class="gallery-next" aria-label="Image suivante">Suivant →</button>
   </div>
 </section>
-
-<main>
-<section class="audio-panel" aria-label="Narration audio">
-<p class="audio-title">Écouter la chronique — voix des Veilleurs</p>
-<audio controls preload="metadata">
-<source src="./Untitled.mp3" type="audio/mpeg">
-Votre navigateur ne prend pas en charge la lecture audio.
-</audio>
-<p class="hint">Les changements d’images suivent la progression de la narration. Utilise les flèches pour revoir une séquence.</p>
-</section>
-
-</main>
 <footer><strong>Varkheon ne plie pas.<br>Varkheon ne trahit pas.<br>Varkheon veille.</strong><p>Pour Galoregor. Pour Alidhan. Pour la Couronne.</p><a href="../chroniques/">Découvrir le LORE complet →</a></footer>
 
 <script>
