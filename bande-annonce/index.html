@@ -40,56 +40,76 @@ audio{display:none}.note{text-align:center;color:#807a76;font:.72rem/1.6 Arial,s
 <body><main class="shell">
 <header><div class="eyebrow">Chroniques d'un royaume oublié</div><h1 class="brand">VARKHEON</h1><div class="subtitle">Les Veilleurs de la Flamme</div><a class="lore-link" href="../chroniques/">Lire le lore complet</a></header>
 <section class="stage" aria-label="Diaporama de la bande-annonce">
-<img id="scene-image" class="active" src="new/Sanctuaire du feu dans les montagnes enneigées-1 (1).png" alt="Le sanctuaire de Kheon">
+<img id="scene-image" class="active" src="images-v2/08_silence_cendres.png" alt="Le Bastion oublié">
 <div class="vignette"></div>
 <button class="skip prev" id="prev" type="button" aria-label="Scène précédente">‹</button><button class="skip next" id="next" type="button" aria-label="Scène suivante">›</button>
-<div class="scene-caption" aria-live="polite"><small id="chapter">Aux origines — le sanctuaire de Kheon</small><strong id="caption">La Flamme qui ne s’éteint jamais</strong></div>
+<div class="scene-caption" aria-live="polite"><small id="chapter">Introduction — ce que le royaume a enterré</small><strong id="caption">Nous sommes les morts que le royaume a oubliés</strong></div>
 <div class="player-overlay">
 <button class="play" id="play" type="button" aria-label="Lire la narration">▶</button>
-<div class="audio-meta"><strong>LA CHRONIQUE DE VARKHEON</strong><span>Les images suivent la narration originale</span></div>
+<div class="audio-meta"><strong>LA CHRONIQUE DE VARKHEON</strong><span>Les images suivent les étapes de la narration</span></div>
 <div class="counter" id="counter">01 / 20</div>
 <div class="seek-row"><input class="progress" id="progress" type="range" min="0" max="1" value="0" step="0.1" aria-label="Position dans la narration"><div class="time"><span id="current">00:00</span><span id="duration">--:--</span></div></div>
 </div></section>
 <audio id="audio" preload="metadata" src="heygen-voice-feodore-atkin-une-voix-parfaite-pour-evil-le-chat-nous-ne-sommes-pas-les.mp3"></audio>
-<p class="note">Les 20 illustrations suivent l’histoire de Varkheon, des origines de la Flamme au retour des Veilleurs. La narration originale est conservée.</p>
+<p class="note">Les scènes ont des durées variables selon les passages du récit : introduction, origines, guerre, trahison, Silence, Réveil et serment final. La narration originale est conservée.</p>
 </main>
 <script>
 "use strict";
+/* Ordre narratif : introduction, origines, guerre, trahison, Silence, Réveil, conclusion.
+   Le poids de chaque scène représente sa place dans le passage raconté : les durées ne sont pas égales. */
 const scenes=[
-{src:"new/Sanctuaire du feu dans les montagnes enneigées-1 (1).png",chapter:"Aux origines — le sanctuaire de Kheon",caption:"La Flamme qui ne s’éteint jamais"},
-{src:"images-v2/01_serment_kheon.png",chapter:"Le premier serment",caption:"Garder la Flamme. Protéger la Couronne."},
-{src:"new/Veilleurs du château au crépuscule-4 (1).png",chapter:"La garde de la Couronne",caption:"Varkheon devient le gardien des souverains"},
-{src:"images-v2/02_annees_guerre.png",chapter:"La division du royaume",caption:"Alidhan sombre dans les années de guerre"},
-{src:"new/Guerriers devant la forteresse embrumée-2 (1).png",chapter:"La fraternité royaliste",caption:"Moins nombreux, mais plus soudés"},
-{src:"images-v2/03_nuit_tunnels.png",chapter:"La Nuit des Tunnels",caption:"Les défenseurs tiennent les passages"},
-{src:"new/Bataille sous la pluie et les flammes-13 (1).png",chapter:"Le siège de Nedmor",caption:"La ville résiste sous les assauts"},
-{src:"images-v2/04_porte_cendre.png",chapter:"La trahison de Morvane",caption:"La Porte de Cendre s’ouvre de l’intérieur"},
-{src:"new/Confrontation au trône sous les bannières-12 (1).png",chapter:"La chute de la Cour",caption:"La loyauté se brise au cœur du pouvoir"},
-{src:"images-v2/05_siege_nedmor.png",chapter:"Nedmor tombe",caption:"La capitale est livrée aux flammes"},
-{src:"new/Bataille sous la forteresse en flammes-11 (1).png",chapter:"La Nuit des Cendres",caption:"La Couronne perd ses derniers défenseurs"},
-{src:"new/Chevalier au crépuscule devant le château en flammes-7 (1).png",chapter:"La disparition de Varkheon",caption:"L’ordre est déclaré mort aux yeux du royaume"},
-{src:"images-v2/06_livre_veilles.png",chapter:"Les huit années de Silence",caption:"Le Livre des Veilles conserve les noms"},
-{src:"images-v2/08_silence_cendres.png",chapter:"Le Bastion oublié",caption:"Les portes de Var-Kheon se referment"},
-{src:"new/Roi et gardes dans la salle du trône-10 (1).png",chapter:"Le dernier appel du roi",caption:"Galoregor confie le Sceau de Kheon"},
-{src:"new/Veilleur de la vallée sous l’orage-6 (1).png",chapter:"La route d’Aubin Corvin",caption:"Le Sceau traverse la nuit jusqu’au Bastion"},
-{src:"images-v2/07_forges.png",chapter:"Le Réveil des Forges",caption:"Les feux du Bastion reprennent vie"},
-{src:"new/Gardiens de la forteresse embrasée-8 (1).png",chapter:"Les portes s’ouvrent",caption:"Les Veilleurs sortent de l’ombre"},
-{src:"images-v2/09_veilleurs_retour.png",chapter:"Le retour des Veilleurs",caption:"Varkheon est de retour"},
-{src:"new/Serment des Flammes dans les Ruines-9 (1).png",chapter:"Le Serment des Trois Feux",caption:"La Veille recommence. Varkheon veille."}
+{src:"images-v2/08_silence_cendres.png",chapter:"Introduction — ce que le royaume a enterré",caption:"Nous sommes les morts que le royaume a oubliés",weight:8},
+{src:"new/Sanctuaire du feu dans les montagnes enneigées-1 (1).png",chapter:"Aux origines — la Flamme de Kheon",caption:"Au cœur des montagnes brûle une flamme éternelle",weight:12},
+{src:"images-v2/01_serment_kheon.png",chapter:"Le premier serment",caption:"Garder la Flamme. Protéger la Couronne.",weight:10},
+{src:"new/Veilleurs du château au crépuscule-4 (1).png",chapter:"La garde de la Couronne",caption:"Varkheon devient le gardien des souverains",weight:7},
+{src:"images-v2/02_annees_guerre.png",chapter:"Les années de guerre",caption:"Le royaume se divise et les combats commencent",weight:11},
+{src:"new/Guerriers devant la forteresse embrumée-2 (1).png",chapter:"La fraternité royaliste",caption:"Moins nombreux, mais plus soudés",weight:9},
+{src:"new/Bataille sous la pluie et les flammes-13 (1).png",chapter:"La guerre pour Alidhan",caption:"Les Royalistes tiennent encore leurs positions",weight:9},
+{src:"images-v2/03_nuit_tunnels.png",chapter:"La Nuit des Tunnels",caption:"Les défenseurs sont acculés sous Nedmor",weight:12},
+{src:"images-v2/04_porte_cendre.png",chapter:"La trahison de Morvane",caption:"La Porte de Cendre s’ouvre de l’intérieur",weight:10},
+{src:"new/Confrontation au trône sous les bannières-12 (1).png",chapter:"La chute de la Cour",caption:"La trahison atteint le cœur du pouvoir",weight:8},
+{src:"images-v2/05_siege_nedmor.png",chapter:"Nedmor tombe",caption:"La capitale est livrée aux flammes",weight:10},
+{src:"new/Bataille sous la forteresse en flammes-11 (1).png",chapter:"La Nuit des Cendres",caption:"Varkheon perd son commandant et sa place dans le royaume",weight:9},
+{src:"new/Chevalier au crépuscule devant le château en flammes-7 (1).png",chapter:"Les huit années de Silence",caption:"L’ordre disparaît aux yeux du monde",weight:10},
+{src:"images-v2/06_livre_veilles.png",chapter:"Le Livre des Veilles",caption:"Dans l’ombre, les noms et la mémoire sont préservés",weight:12},
+{src:"new/Roi et gardes dans la salle du trône-10 (1).png",chapter:"Le dernier appel du roi",caption:"Galoregor confie le Sceau de Kheon",weight:12},
+{src:"new/Veilleur de la vallée sous l’orage-6 (1).png",chapter:"La route d’Aubin Corvin",caption:"Le Sceau traverse la nuit jusqu’au Bastion",weight:9},
+{src:"images-v2/07_forges.png",chapter:"Le Réveil des Forges",caption:"Les feux du Bastion reprennent vie",weight:10},
+{src:"new/Gardiens de la forteresse embrasée-8 (1).png",chapter:"Les portes s’ouvrent",caption:"Les Veilleurs sortent enfin de l’ombre",weight:8},
+{src:"images-v2/09_veilleurs_retour.png",chapter:"Le retour des Veilleurs",caption:"Varkheon est de retour",weight:11},
+{src:"new/Serment des Flammes dans les Ruines-9 (1).png",chapter:"Le Serment des Trois Feux",caption:"La Veille recommence. Varkheon veille.",weight:12}
 ];
+const totalWeight=scenes.reduce((sum,s)=>sum+s.weight,0);
+const starts=[];let running=0;
+for(const scene of scenes){starts.push(running/totalWeight);running+=scene.weight;}
 const audio=document.getElementById("audio"),image=document.getElementById("scene-image"),progress=document.getElementById("progress"),playButton=document.getElementById("play");
 let currentScene=-1;
 function fmt(t){if(!Number.isFinite(t))return"--:--";return String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0")}
-function indexAt(t){if(!Number.isFinite(audio.duration)||audio.duration<=0)return 0;return Math.min(scenes.length-1,Math.floor(t/audio.duration*scenes.length))}
-function showScene(i){i=Math.max(0,Math.min(scenes.length-1,i));if(i===currentScene)return;currentScene=i;const s=scenes[i];image.classList.remove("active");image.onload=()=>image.classList.add("active");image.src=s.src;if(image.complete)image.classList.add("active");image.alt=s.caption;document.getElementById("chapter").textContent=s.chapter;document.getElementById("caption").textContent=s.caption;document.getElementById("counter").textContent=String(i+1).padStart(2,"0")+" / "+scenes.length}
-function sync(){const t=audio.currentTime||0;showScene(indexAt(t));if(Number.isFinite(audio.duration)&&audio.duration>0){progress.max=audio.duration;progress.value=t}document.getElementById("current").textContent=fmt(t)}
+function sceneIndexAt(t){
+ if(!Number.isFinite(audio.duration)||audio.duration<=0)return 0;
+ const ratio=t/audio.duration;let index=0;
+ for(let i=1;i<starts.length;i++){if(ratio>=starts[i])index=i;else break;}
+ return index;
+}
+function sceneStartTime(i){return Number.isFinite(audio.duration)?starts[i]*audio.duration:0}
+function showScene(i){
+ i=Math.max(0,Math.min(scenes.length-1,i));if(i===currentScene)return;currentScene=i;
+ const s=scenes[i];image.classList.remove("active");image.onload=()=>image.classList.add("active");image.src=s.src;if(image.complete)image.classList.add("active");
+ image.alt=s.caption;document.getElementById("chapter").textContent=s.chapter;document.getElementById("caption").textContent=s.caption;
+ document.getElementById("counter").textContent=String(i+1).padStart(2,"0")+" / "+scenes.length;
+}
+function sync(){
+ const t=audio.currentTime||0;showScene(sceneIndexAt(t));
+ if(Number.isFinite(audio.duration)&&audio.duration>0){progress.max=audio.duration;progress.value=t;}
+ document.getElementById("current").textContent=fmt(t);
+}
 audio.addEventListener("loadedmetadata",()=>{progress.max=audio.duration;document.getElementById("duration").textContent=fmt(audio.duration);sync()});
 audio.addEventListener("timeupdate",sync);audio.addEventListener("seeked",sync);
 audio.addEventListener("play",()=>{playButton.textContent="Ⅱ";playButton.setAttribute("aria-label","Mettre la narration en pause")});
 audio.addEventListener("pause",()=>{playButton.textContent="▶";playButton.setAttribute("aria-label","Lire la narration")});
 playButton.addEventListener("click",()=>{if(audio.paused){const p=audio.play();if(p&&p.catch)p.catch(()=>{document.getElementById("chapter").textContent="Lecture impossible";document.getElementById("caption").textContent="Vérifie la présence du fichier audio dans le dossier"})}else audio.pause()});
 progress.addEventListener("input",()=>{if(Number.isFinite(audio.duration)){audio.currentTime=Number(progress.value);sync()}});
-document.getElementById("prev").addEventListener("click",()=>{const i=Math.max(0,currentScene-1);if(Number.isFinite(audio.duration))audio.currentTime=i/scenes.length*audio.duration;showScene(i)});
-document.getElementById("next").addEventListener("click",()=>{const i=Math.min(scenes.length-1,currentScene+1);if(Number.isFinite(audio.duration))audio.currentTime=i/scenes.length*audio.duration;showScene(i)});
+document.getElementById("prev").addEventListener("click",()=>{const i=Math.max(0,currentScene-1);audio.currentTime=sceneStartTime(i);showScene(i)});
+document.getElementById("next").addEventListener("click",()=>{const i=Math.min(scenes.length-1,currentScene+1);audio.currentTime=sceneStartTime(i);showScene(i)});
 showScene(0);
 </script></body></html>
