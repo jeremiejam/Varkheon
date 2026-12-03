@@ -1,0 +1,9 @@
+VARKHEON — Bande-annonce interactive
+
+Contenu :
+- index.html : page cinématique avec diaporama synchronisé à la narration
+- Untitled.mp3 : narration originale
+- images/ : 20 illustrations panoramiques WebP
+
+Pour tester : ouvrez index.html dans un navigateur. Cliquez sur Lecture pour démarrer la narration.
+Pour publier sur GitHub Pages : téléversez index.html, Untitled.mp3 et le dossier images/ dans le même dossier de votre dépôt (par exemple bande-annonce/). Le chemin audio et les images sont relatifs.
