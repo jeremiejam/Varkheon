@@ -87,10 +87,10 @@ footer strong{display:block;color:#ead5c9;font-size:clamp(1.4rem,4vw,2.4rem);fon
 <section class="audio-panel" aria-label="Narration audio">
 <p class="audio-title">Écouter la chronique — voix des Veilleurs</p>
 <audio controls preload="metadata">
-<source src="./heygen-voice-feodore-atkin-une-voix-parfaite-pour-evil-le-chat-nous-ne-sommes-pas-les.mp3" type="audio/mpeg">
+<source src="./Untitled.mp3" type="audio/mpeg">
 Votre navigateur ne prend pas en charge la lecture audio.
 </audio>
-<p class="hint">Installez-vous et laissez la voix des Veilleurs vous conter l'histoire.</p>
+<p class="hint">Les images avancent automatiquement au fil de la narration.</p>
 </section>
 
 </main>
@@ -104,14 +104,21 @@ Votre navigateur ne prend pas en charge la lecture audio.
  const caption=gallery.querySelector('.gallery-caption');
  const pause=gallery.querySelector('.gallery-pause');
  let index=0, timer=null, paused=false;
+ const audio=document.querySelector('.audio-panel audio');
  function show(n){index=(n+images.length)%images.length;images.forEach((img,i)=>img.classList.toggle('active',i===index));dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===index?'true':'false'));caption.textContent='Capture '+(index+1)+' / '+images.length;}
  function stop(){if(timer){clearInterval(timer);timer=null;}}
- function start(){stop();if(!paused)timer=setInterval(()=>show(index+1),6000);}
+ function start(){stop();if(!paused && audio.paused)timer=setInterval(()=>show(index+1),6000);}
+ function syncToAudio(){if(!audio.duration || !Number.isFinite(audio.duration))return;const next=Math.min(images.length-1,Math.floor((audio.currentTime/audio.duration)*images.length));if(next!==index)show(next);}
+ audio.addEventListener('timeupdate',syncToAudio);
+ audio.addEventListener('play',()=>{stop();syncToAudio();});
+ audio.addEventListener('seeked',syncToAudio);
+ audio.addEventListener('ended',()=>show(images.length-1));
+ audio.addEventListener('pause',()=>{if(!paused)start();});
  gallery.querySelector('.gallery-prev').addEventListener('click',()=>{show(index-1);start();});
  gallery.querySelector('.gallery-next').addEventListener('click',()=>{show(index+1);start();});
  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start();}));
  pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'Reprendre':'Pause';pause.setAttribute('aria-pressed',String(paused));if(paused)stop();else start();});
- gallery.addEventListener('mouseenter',stop); gallery.addEventListener('mouseleave',start);
+ gallery.addEventListener('mouseenter',()=>{if(audio.paused)stop();}); gallery.addEventListener('mouseleave',start);
  gallery.addEventListener('focusin',stop); gallery.addEventListener('focusout',start);
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;pause.textContent='Reprendre';pause.setAttribute('aria-pressed','true');}
  start();
