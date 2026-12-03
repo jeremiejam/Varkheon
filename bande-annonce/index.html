@@ -9,7 +9,7 @@
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--ink);color:#eee;font-family:Georgia,'Times New Roman',serif}
 body{background:radial-gradient(ellipse at 50% 0%,#252027 0,#0a090d 55%,#050507 100%)}
 .shell{width:min(1600px,100%);margin:auto;padding:18px clamp(10px,2vw,30px) 28px}
-header{text-align:center;padding:5px 0 16px}.eyebrow{letter-spacing:.42em;text-transform:uppercase;color:#bda78d;font-size:.7rem}.brand{font-size:clamp(2rem,5vw,4.2rem);letter-spacing:.16em;margin:8px 0 2px;color:#ded6c9;text-shadow:0 3px 20px #000}.subtitle{letter-spacing:.28em;color:#a89a8d;font-size:clamp(.65rem,1.4vw,.95rem);text-transform:uppercase}
+header{text-align:center;padding:5px 0 16px}.eyebrow{letter-spacing:.42em;text-transform:uppercase;color:#bda78d;font-size:.7rem}.brand{font-size:clamp(2rem,5vw,4.2rem);letter-spacing:.16em;margin:8px 0 2px;color:#ded6c9;text-shadow:0 3px 20px #000}.subtitle{letter-spacing:.28em;color:#a89a8d;font-size:clamp(.65rem,1.4vw,.95rem);text-transform:uppercase}.lore-link{display:inline-block;margin-top:12px;padding:8px 14px;border:1px solid #79504a;color:#dfc5a6;text-decoration:none;font:.7rem Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}.lore-link:hover{background:#32161b;color:#fff}
 .stage{position:relative;overflow:hidden;aspect-ratio:16/9;max-height:calc(100vh - 150px);min-height:360px;background:#050507;border:1px solid #55453c;box-shadow:0 22px 70px #000;border-radius:4px}
 .stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.015);transition:opacity 1.1s ease,transform 12s ease;filter:brightness(.88) saturate(.9)}
 .stage>img.active{opacity:1;transform:scale(1)}
@@ -27,7 +27,7 @@ audio{display:none}.note{text-align:center;color:#807a76;font: .72rem/1.6 Arial,
 </style>
 </head>
 <body><main class="shell">
-<header><div class="eyebrow">Chroniques d'un royaume oublié</div><h1 class="brand">VARKHEON</h1><div class="subtitle">Les Veilleurs de la Flamme</div></header>
+<header><div class="eyebrow">Chroniques d'un royaume oublié</div><h1 class="brand">VARKHEON</h1><div class="subtitle">Les Veilleurs de la Flamme</div><a class="lore-link" href="../chroniques/">Lire le lore complet</a></header>
 <section class="stage" aria-label="Diaporama de la bande-annonce">
 <img class="active" src="images/01-citadelle-aube.webp" alt="La citadelle de Varkheon au lever du jour">
 <div class="vignette"></div>
@@ -36,7 +36,7 @@ audio{display:none}.note{text-align:center;color:#807a76;font: .72rem/1.6 Arial,
 <div class="player-overlay">
 <button class="play" id="play" aria-label="Lire la narration">▶</button>
 <div class="audio-meta"><strong>LA CHRONIQUE DE VARKHEON</strong><span>Les images suivent la narration</span></div>
-<div class="counter" id="counter">01 / 20</div>
+<div class="counter" id="counter">01 / 26</div>
 <div class="seek-row"><input class="progress" id="progress" type="range" min="0" max="280" value="0" step="0.1" aria-label="Position dans la narration"><div class="time"><span id="current">00:00</span><span id="duration">04:40</span></div></div>
 </div>
 </section>
@@ -46,20 +46,26 @@ audio{display:none}.note{text-align:center;color:#807a76;font: .72rem/1.6 Arial,
 <script>
 const scenes=[
 ['01-citadelle-aube.webp',0,'La mémoire de Kheon','Là où tout a commencé'],
+['21-serment-kheon.svg',7,'Le Serment de Kheon','La Flamme qui ne s’éteint jamais'],
 ['02-grimoire-flamme.webp',13.93,'La mémoire de Kheon','Les traces d’un ancien serment'],
 ['03-veilleurs-crepuscule.webp',27.86,'La mémoire de Kheon','Ceux qui veillent dans l’ombre'],
 ['04-armee-banniere.webp',41.79,'Les années de guerre','Le royaume marche vers la guerre'],
+['22-armee-alidhan.svg',49,'Les années de guerre','Trois factions, un royaume déchiré'],
 ['05-guerrier-ecarlate.webp',56.79,'Les années de guerre','Le prix de la fidélité'],
 ['06-tunnel-torches.webp',71.79,'La Nuit des Tunnels','Sous la pierre, le secret demeure'],
+['23-nedmor-tunnels.svg',79,'La Nuit des Tunnels','La Porte de Cendre s’ouvre'],
 ['07-creature-ombres.webp',85.72,'La Nuit des Tunnels','Quelque chose attend dans les ténèbres'],
 ['08-rituel-eclipse.webp',100.72,'La Nuit des Tunnels','Le rituel interdit'],
 ['09-porte-cendre.webp',115.72,'La Porte de Cendre','La frontière entre deux mondes'],
 ['10-ville-embrasement.webp',130.72,'La Porte de Cendre','Quand les flammes dévorent les remparts'],
 ['11-ruines-corbeaux.webp',145.72,'La Porte de Cendre','Après le feu, le silence'],
+['24-cryptes-des-vingt-sept.svg',151,'La Nuit des Cendres','Vingt-sept survivants prêtent serment'],
 ['12-forteresse-lunaire.webp',160.72,'Les huit années du Silence','Huit années sous un ciel sans réponse'],
 ['13-casque-brise.webp',175.72,'Les huit années du Silence','Les vestiges d’une ancienne bataille'],
+['25-silence-des-cendres.svg',183,'Les huit années du Silence','Le Bastion se referme sur ses secrets'],
 ['14-reveil-forges.webp',190.72,'Le réveil des forges','Le feu reprend vie sous la montagne'],
 ['15-mage-flamme.webp',205.72,'Le réveil des forges','Une puissance ancienne se réveille'],
+['26-reveil-des-forges.svg',213,'Le réveil des forges','Les trois feux sont rallumés'],
 ['16-conseil-veilleurs.webp',220.72,'Le réveil des forges','Les Veilleurs se rassemblent'],
 ['17-etendard-varkheon.webp',235.72,'Le serment des Veilleurs','La bannière se lève à nouveau'],
 ['18-serment-crepuscule.webp',248.58,'Le serment des Veilleurs','Unis face aux ténèbres'],
