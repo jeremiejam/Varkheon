@@ -53,33 +53,28 @@ footer strong{display:block;color:#ead5c9;font-size:clamp(1.4rem,4vw,2.4rem);fon
 <p class="motto">« Nous ne sommes pas les héros du royaume.<br>Nous sommes ce que le royaume a enterré pour ne pas avoir à le regarder. »</p>
 </header>
 
-<section class="gallery" aria-label="Galerie des huit captures de Varkheon">
+<section class="gallery" aria-label="Galerie cinématique Varkheon">
   <p class="gallery-heading">Les chroniques en images</p>
   <div class="gallery-frame">
-    <img class="active" src="./Capture%20d'%C3%A9cran%202026-12-02%20213624.png" alt="Capture de Varkheon 1 sur 8" loading="eager">
-    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213641.png" alt="Capture de Varkheon 2 sur 8" loading="lazy">
-    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213656.png" alt="Capture de Varkheon 3 sur 8" loading="lazy">
-    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213712.png" alt="Capture de Varkheon 4 sur 8" loading="lazy">
-    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213732.png" alt="Capture de Varkheon 5 sur 8" loading="lazy">
-    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213750.png" alt="Capture de Varkheon 6 sur 8" loading="lazy">
-    <img src="./Capture%20d'%C3%A9cran%202026-12f-02%20213750.png" alt="Capture de Varkheon 7 sur 8" loading="lazy">
-    <img src="./f.png" alt="Capture de Varkheon 8 sur 8" loading="lazy">
+    <img class="active" src="./Capture%20d'%C3%A9cran%202026-12-02%20213624.png" alt="Séquence 1 — Varkheon" loading="eager">
+    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213641.png" alt="Séquence 2 — Varkheon" loading="lazy">
+    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213656.png" alt="Séquence 3 — Varkheon" loading="lazy">
+    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213712.png" alt="Séquence 4 — Varkheon" loading="lazy">
+    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213732.png" alt="Séquence 5 — Varkheon" loading="lazy">
+    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213750.png" alt="Séquence 6 — Varkheon" loading="lazy">
   </div>
-  <p class="gallery-caption" aria-live="polite">Capture 1 / 8</p>
+  <p class="gallery-caption" aria-live="polite">Séquence 1 / 6</p>
   <div class="gallery-controls">
     <button type="button" class="gallery-prev" aria-label="Image précédente">← Précédent</button>
     <div class="gallery-dots" aria-label="Choisir une illustration">
-      <button type="button" aria-label="Afficher l'image 1" aria-current="true"></button>
-      <button type="button" aria-label="Afficher l'image 2" aria-current="false"></button>
-      <button type="button" aria-label="Afficher l'image 3" aria-current="false"></button>
-      <button type="button" aria-label="Afficher l'image 4" aria-current="false"></button>
-      <button type="button" aria-label="Afficher l'image 5" aria-current="false"></button>
-      <button type="button" aria-label="Afficher l'image 6" aria-current="false"></button>
-      <button type="button" aria-label="Afficher l'image 7" aria-current="false"></button>
-      <button type="button" aria-label="Afficher l'image 8" aria-current="false"></button>
+      <button type="button" aria-label="Afficher la séquence 1" aria-current="true"></button>
+      <button type="button" aria-label="Afficher la séquence 2" aria-current="false"></button>
+      <button type="button" aria-label="Afficher la séquence 3" aria-current="false"></button>
+      <button type="button" aria-label="Afficher la séquence 4" aria-current="false"></button>
+      <button type="button" aria-label="Afficher la séquence 5" aria-current="false"></button>
+      <button type="button" aria-label="Afficher la séquence 6" aria-current="false"></button>
     </div>
     <button type="button" class="gallery-next" aria-label="Image suivante">Suivant →</button>
-    <button type="button" class="gallery-pause" aria-pressed="false">Pause</button>
   </div>
 </section>
 
@@ -90,38 +85,46 @@ footer strong{display:block;color:#ead5c9;font-size:clamp(1.4rem,4vw,2.4rem);fon
 <source src="./Untitled.mp3" type="audio/mpeg">
 Votre navigateur ne prend pas en charge la lecture audio.
 </audio>
-<p class="hint">Les images avancent automatiquement au fil de la narration.</p>
+<p class="hint">Les changements d’images suivent la progression de la narration. Utilise les flèches pour revoir une séquence.</p>
 </section>
 
 </main>
 <footer><strong>Varkheon ne plie pas.<br>Varkheon ne trahit pas.<br>Varkheon veille.</strong><p>Pour Galoregor. Pour Alidhan. Pour la Couronne.</p><a href="../chroniques/">Découvrir le LORE complet →</a></footer>
 
 <script>
-(()=>{
- const gallery=document.querySelector('.gallery'); if(!gallery)return;
+(()=> {
+ const gallery=document.querySelector('.gallery');
+ const audio=document.querySelector('.audio-panel audio');
+ if(!gallery||!audio)return;
  const images=[...gallery.querySelectorAll('.gallery-frame img')];
  const dots=[...gallery.querySelectorAll('.gallery-dots button')];
  const caption=gallery.querySelector('.gallery-caption');
- const pause=gallery.querySelector('.gallery-pause');
- let index=0, timer=null, paused=false;
- const audio=document.querySelector('.audio-panel audio');
- function show(n){index=(n+images.length)%images.length;images.forEach((img,i)=>img.classList.toggle('active',i===index));dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===index?'true':'false'));caption.textContent='Capture '+(index+1)+' / '+images.length;}
- function stop(){if(timer){clearInterval(timer);timer=null;}}
- function start(){stop();if(!paused && audio.paused)timer=setInterval(()=>show(index+1),6000);}
- function syncToAudio(){if(!audio.duration || !Number.isFinite(audio.duration))return;const next=Math.min(images.length-1,Math.floor((audio.currentTime/audio.duration)*images.length));if(next!==index)show(next);}
- audio.addEventListener('timeupdate',syncToAudio);
- audio.addEventListener('play',()=>{stop();syncToAudio();});
- audio.addEventListener('seeked',syncToAudio);
+ // Repères narratifs (secondes depuis le début de la piste). Ajustables sans toucher au reste du lecteur.
+ const sceneStarts=[0,34,78,121,166,215];
+ let index=0;
+ function show(n){
+   index=Math.max(0,Math.min(images.length-1,n));
+   images.forEach((img,i)=>img.classList.toggle('active',i===index));
+   dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===index?'true':'false'));
+   caption.textContent='Séquence '+(index+1)+' / '+images.length;
+ }
+ function sync(){
+   const t=audio.currentTime;
+   let next=0;
+   for(let i=1;i<sceneStarts.length;i++){if(t>=sceneStarts[i])next=i;else break;}
+   show(next);
+ }
+ audio.addEventListener('timeupdate',sync);
+ audio.addEventListener('loadedmetadata',sync);
+ audio.addEventListener('seeked',sync);
+ audio.addEventListener('play',sync);
  audio.addEventListener('ended',()=>show(images.length-1));
- audio.addEventListener('pause',()=>{if(!paused)start();});
- gallery.querySelector('.gallery-prev').addEventListener('click',()=>{show(index-1);start();});
- gallery.querySelector('.gallery-next').addEventListener('click',()=>{show(index+1);start();});
- dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start();}));
- pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'Reprendre':'Pause';pause.setAttribute('aria-pressed',String(paused));if(paused)stop();else start();});
- gallery.addEventListener('mouseenter',()=>{if(audio.paused)stop();}); gallery.addEventListener('mouseleave',start);
- gallery.addEventListener('focusin',stop); gallery.addEventListener('focusout',start);
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;pause.textContent='Reprendre';pause.setAttribute('aria-pressed','true');}
- start();
+ gallery.querySelector('.gallery-prev').addEventListener('click',()=>show(index-1));
+ gallery.querySelector('.gallery-next').addEventListener('click',()=>show(index+1));
+ dots.forEach((dot,i)=>dot.addEventListener('click',()=>{
+   show(i);
+   if(Number.isFinite(audio.duration))audio.currentTime=sceneStarts[i];
+ }));
 })();
 </script>
 
