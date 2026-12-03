@@ -29,52 +29,35 @@ audio{display:none}.note{text-align:center;color:#807a76;font: .72rem/1.6 Arial,
 <body><main class="shell">
 <header><div class="eyebrow">Chroniques d'un royaume oublié</div><h1 class="brand">VARKHEON</h1><div class="subtitle">Les Veilleurs de la Flamme</div><a class="lore-link" href="../chroniques/">Lire le lore complet</a></header>
 <section class="stage" aria-label="Diaporama de la bande-annonce">
-<img class="active" src="images/01-citadelle-aube.webp" alt="La citadelle de Varkheon au lever du jour">
+<img class="active" src="images-v2/01_serment_kheon.png" alt="Serment de Kheon">
 <div class="vignette"></div>
 <button class="skip prev" id="prev" aria-label="Scène précédente">‹</button><button class="skip next" id="next" aria-label="Scène suivante">›</button>
 <div class="scene-caption"><small id="chapter">La mémoire de Kheon</small><strong id="caption">Là où tout a commencé</strong></div>
 <div class="player-overlay">
 <button class="play" id="play" aria-label="Lire la narration">▶</button>
 <div class="audio-meta"><strong>LA CHRONIQUE DE VARKHEON</strong><span>Les images suivent la narration</span></div>
-<div class="counter" id="counter">01 / 26</div>
+<div class="counter" id="counter">01 / 09</div>
 <div class="seek-row"><input class="progress" id="progress" type="range" min="0" max="280" value="0" step="0.1" aria-label="Position dans la narration"><div class="time"><span id="current">00:00</span><span id="duration">04:40</span></div></div>
 </div>
 </section>
 <audio id="audio" preload="metadata" src="varkheon.mp3"></audio>
-<p class="note">La narration pilote automatiquement le défilement des illustrations. Utilise les flèches pour passer d'une scène à l'autre.</p>
+<p class="note">La narration pilote automatiquement les 9 illustrations originales haute résolution du dossier images-v2. Utilise les flèches pour passer d'une scène à l'autre.</p>
 </main>
 <script>
 const scenes=[
-['01-citadelle-aube.webp',0,'La mémoire de Kheon','Là où tout a commencé'],
-['21-serment-kheon.svg',7,'Le Serment de Kheon','La Flamme qui ne s’éteint jamais'],
-['02-grimoire-flamme.webp',13.93,'La mémoire de Kheon','Les traces d’un ancien serment'],
-['03-veilleurs-crepuscule.webp',27.86,'La mémoire de Kheon','Ceux qui veillent dans l’ombre'],
-['04-armee-banniere.webp',41.79,'Les années de guerre','Le royaume marche vers la guerre'],
-['22-armee-alidhan.svg',49,'Les années de guerre','Trois factions, un royaume déchiré'],
-['05-guerrier-ecarlate.webp',56.79,'Les années de guerre','Le prix de la fidélité'],
-['06-tunnel-torches.webp',71.79,'La Nuit des Tunnels','Sous la pierre, le secret demeure'],
-['23-nedmor-tunnels.svg',79,'La Nuit des Tunnels','La Porte de Cendre s’ouvre'],
-['07-creature-ombres.webp',85.72,'La Nuit des Tunnels','Quelque chose attend dans les ténèbres'],
-['08-rituel-eclipse.webp',100.72,'La Nuit des Tunnels','Le rituel interdit'],
-['09-porte-cendre.webp',115.72,'La Porte de Cendre','La frontière entre deux mondes'],
-['10-ville-embrasement.webp',130.72,'La Porte de Cendre','Quand les flammes dévorent les remparts'],
-['11-ruines-corbeaux.webp',145.72,'La Porte de Cendre','Après le feu, le silence'],
-['24-cryptes-des-vingt-sept.svg',151,'La Nuit des Cendres','Vingt-sept survivants prêtent serment'],
-['12-forteresse-lunaire.webp',160.72,'Les huit années du Silence','Huit années sous un ciel sans réponse'],
-['13-casque-brise.webp',175.72,'Les huit années du Silence','Les vestiges d’une ancienne bataille'],
-['25-silence-des-cendres.svg',183,'Les huit années du Silence','Le Bastion se referme sur ses secrets'],
-['14-reveil-forges.webp',190.72,'Le réveil des forges','Le feu reprend vie sous la montagne'],
-['15-mage-flamme.webp',205.72,'Le réveil des forges','Une puissance ancienne se réveille'],
-['26-reveil-des-forges.svg',213,'Le réveil des forges','Les trois feux sont rallumés'],
-['16-conseil-veilleurs.webp',220.72,'Le réveil des forges','Les Veilleurs se rassemblent'],
-['17-etendard-varkheon.webp',235.72,'Le serment des Veilleurs','La bannière se lève à nouveau'],
-['18-serment-crepuscule.webp',248.58,'Le serment des Veilleurs','Unis face aux ténèbres'],
-['19-tour-rouge.webp',262.51,'Le serment des Veilleurs','La flamme ne s’éteindra pas'],
-['20-embleme-varkheon.webp',274.29,'Le serment des Veilleurs','Varkheon renaît de ses cendres']
+['01_serment_kheon.png',0,'Aux origines — le serment de Kheon','La Flamme ne s’éteint jamais'],
+['02_annees_guerre.png',31.18,'Les années de guerre','La force de ceux qui restent'],
+['03_nuit_tunnels.png',62.36,'La Nuit des Tunnels','Les défenseurs tiennent les passages'],
+['04_porte_cendre.png',93.54,'La trahison de Morvane','L’ennemi était déjà à l’intérieur'],
+['05_siege_nedmor.png',124.72,'La chute de Nedmor','La capitale brûle derrière les survivants'],
+['06_livre_veilles.png',155.90,'Les huit années de Silence','Le Livre des Veilles conserve les noms'],
+['07_forges.png',187.08,'Le Réveil des Forges','Les feux du Bastion reprennent vie'],
+['08_silence_cendres.png',218.26,'Le Bastion de Var-Kheon','La forteresse oubliée dans les montagnes'],
+['09_veilleurs_retour.png',249.44,'Le serment des Veilleurs','Varkheon ne plie pas. Varkheon veille.']
 ];
 const audio=document.getElementById('audio'),progress=document.getElementById('progress'),stage=document.querySelector('.stage');
 let current=-1,changeTimer;
-function show(i){i=Math.max(0,Math.min(scenes.length-1,i));if(i===current)return;current=i;const s=scenes[i],img=stage.querySelector(':scope > img');img.classList.remove('active');clearTimeout(changeTimer);changeTimer=setTimeout(()=>{img.src='images/'+s[0];img.alt=s[3];img.classList.add('active');},100);document.getElementById('chapter').textContent=s[2];document.getElementById('caption').textContent=s[3];document.getElementById('counter').textContent=String(i+1).padStart(2,'0')+' / '+scenes.length;}
+function show(i){i=Math.max(0,Math.min(scenes.length-1,i));if(i===current)return;current=i;const s=scenes[i],img=stage.querySelector(':scope > img');img.classList.remove('active');clearTimeout(changeTimer);changeTimer=setTimeout(()=>{img.src='images-v2/'+s[0];img.alt=s[3];img.classList.add('active');},100);document.getElementById('chapter').textContent=s[2];document.getElementById('caption').textContent=s[3];document.getElementById('counter').textContent=String(i+1).padStart(2,'0')+' / '+scenes.length;}
 function sync(){const t=audio.currentTime||0;let i=0;for(let j=0;j<scenes.length;j++){if(t>=scenes[j][1])i=j;else break;}show(i);progress.value=t;document.getElementById('current').textContent=fmt(t);}
 function fmt(v){const m=Math.floor(v/60),s=Math.floor(v%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
 audio.addEventListener('timeupdate',sync);audio.addEventListener('loadedmetadata',()=>{progress.max=audio.duration;document.getElementById('duration').textContent=fmt(audio.duration);sync();});
