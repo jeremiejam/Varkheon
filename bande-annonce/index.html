@@ -44,7 +44,28 @@ audio{display:none}.note{text-align:center;color:#807a76;font: .72rem/1.6 Arial,
 <p class="note">Les 20 illustrations des dossiers images-v2 et new suivent la chronologie du récit. La narration originale est conservée sans aucune modification.</p>
 </main>
 <script>
-const scenes=[["images-v2/01_serment_kheon.png",0,"Aux origines — le serment de Kheon","La Flamme ne s’éteint jamais"],["new/Sanctuaire du feu dans les montagnes enneigées-1 (1).png",0.045,"Le sanctuaire de Kheon","Le feu qui éclaire les véritables intentions"],["new/Veilleurs du château au crépuscule-4 (1).png",0.09,"La garde de la Couronne","Varkheon veille sur le royaume"],["images-v2/02_annees_guerre.png",0.135,"Les années de guerre","La force de ceux qui restent"],["new/Guerriers devant la forteresse embrumée-2 (1).png",0.18,"La fraternité des Royalistes","Moins nombreux, mais plus soudés"],["images-v2/03_nuit_tunnels.png",0.225,"La Nuit des Tunnels","Les défenseurs tiennent les passages"],["new/Bataille sous la pluie et les flammes-13 (1).png",0.27,"Le siège de Nedmor","La ville résiste sous la pluie"],["images-v2/04_porte_cendre.png",0.315,"La trahison de Morvane","L’ennemi était déjà à l’intérieur"],["new/Confrontation au trône sous les bannières-12 (1).png",0.36,"La chute de la Cour","La loyauté se brise au cœur du pouvoir"],["images-v2/05_siege_nedmor.png",0.405,"Nedmor tombe","Derrière les remparts, le royaume brûle"],["new/Bataille sous la forteresse en flammes-11 (1).png",0.45,"La Nuit des Cendres","Les derniers défenseurs se replient"],["new/Roi et gardes dans la salle du trône-10 (1).png",0.495,"Le dernier appel du roi","Le Sceau de Kheon doit être transmis"],["images-v2/06_livre_veilles.png",0.54,"Les huit années de Silence","Le Livre des Veilles conserve les noms"],["new/Chevalier au crépuscule devant le château en flammes-7 (1).png",0.585,"Vivre comme des morts","L’ordre demeure caché aux yeux du royaume"],["images-v2/08_silence_cendres.png",0.63,"Le Bastion oublié","Les portes de Var-Kheon se referment"],["new/Veilleur de la vallée sous l’orage-6 (1).png",0.675,"Le dernier appel","La Flamme faiblit"],["images-v2/07_forges.png",0.72,"Le Réveil des Forges","Les feux du Bastion reprennent vie"],["new/Gardiens de la forteresse embrasée-8 (1).png",0.765,"Les portes s’ouvrent","Les Veilleurs sortent de l’ombre"],["images-v2/09_veilleurs_retour.png",0.81,"Le retour des Veilleurs","Varkheon est de retour"],["new/Serment des Flammes dans les Ruines-9 (1).png",0.855,"Le serment des Veilleurs","Varkheon ne plie pas. Varkheon veille."]];
+const scenes=[
+["new/Sanctuaire du feu dans les montagnes enneigées-1 (1).png",0,"Aux origines — le sanctuaire de Kheon","La Flamme qui ne s’éteint jamais"],
+["images-v2/01_serment_kheon.png",0.045,"Le premier serment","Garder la Flamme. Protéger la Couronne."],
+["new/Veilleurs du château au crépuscule-4 (1).png",0.09,"La garde de la Couronne","Varkheon devient le gardien des souverains"],
+["images-v2/02_annees_guerre.png",0.135,"La division du royaume","Alidhan sombre dans les années de guerre"],
+["new/Guerriers devant la forteresse embrumée-2 (1).png",0.18,"La fraternité royaliste","Moins nombreux, mais plus soudés"],
+["images-v2/03_nuit_tunnels.png",0.225,"La Nuit des Tunnels","Les défenseurs tiennent les passages"],
+["new/Bataille sous la pluie et les flammes-13 (1).png",0.27,"Le siège de Nedmor","La ville résiste sous les assauts"],
+["images-v2/04_porte_cendre.png",0.315,"La trahison de Morvane","La Porte de Cendre s’ouvre de l’intérieur"],
+["new/Confrontation au trône sous les bannières-12 (1).png",0.36,"La chute de la Cour","La loyauté se brise au cœur du pouvoir"],
+["images-v2/05_siege_nedmor.png",0.405,"Nedmor tombe","La capitale est livrée aux flammes"],
+["new/Bataille sous la forteresse en flammes-11 (1).png",0.45,"La Nuit des Cendres","La Couronne perd ses derniers défenseurs"],
+["new/Chevalier au crépuscule devant le château en flammes-7 (1).png",0.495,"La disparition de Varkheon","L’ordre est déclaré mort aux yeux du royaume"],
+["images-v2/06_livre_veilles.png",0.54,"Les huit années de Silence","Le Livre des Veilles conserve les noms"],
+["images-v2/08_silence_cendres.png",0.585,"Le Bastion oublié","Les portes de Var-Kheon se referment"],
+["new/Roi et gardes dans la salle du trône-10 (1).png",0.63,"Le dernier appel du roi","Galoregor confie le Sceau de Kheon"],
+["new/Veilleur de la vallée sous l’orage-6 (1).png",0.675,"La route d’Aubin Corvin","Le Sceau traverse la nuit jusqu’au Bastion"],
+["images-v2/07_forges.png",0.72,"Le Réveil des Forges","Les feux du Bastion reprennent vie"],
+["new/Gardiens de la forteresse embrasée-8 (1).png",0.765,"Les portes s’ouvrent","Les Veilleurs sortent de l’ombre"],
+["images-v2/09_veilleurs_retour.png",0.81,"Le retour des Veilleurs","Varkheon est de retour"],
+["new/Serment des Flammes dans les Ruines-9 (1).png",0.855,"Le Serment des Trois Feux","La Veille recommence. Varkheon veille."]
+];
 const audio=document.getElementById('audio'),progress=document.getElementById('progress'),stage=document.querySelector('.stage');
 let current=-1,changeTimer;
 function sceneTime(i){return audio.duration?scenes[i][1]*audio.duration:0;}
