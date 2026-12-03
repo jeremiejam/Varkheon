@@ -51,33 +51,31 @@ audio{display:none}.note{text-align:center;color:#807a76;font:.72rem/1.6 Arial,s
 <div class="seek-row"><input class="progress" id="progress" type="range" min="0" max="1" value="0" step="0.1" aria-label="Position dans la narration"><div class="time"><span id="current">00:00</span><span id="duration">--:--</span></div></div>
 </div></section>
 <audio id="audio" preload="metadata" src="heygen-voice-feodore-atkin-une-voix-parfaite-pour-evil-le-chat-nous-ne-sommes-pas-les.mp3"></audio>
-<p class="note">Chronologie reconstruite selon le récit : origines, division, guerre, trahison, Silence, dernier appel et retour. La confrontation au trône apparaît à 00:36, puis vient la bataille sous la pluie. La narration originale est conservée.</p>
+<p class="note">Avant 00:36, une seule image accompagne l'ouverture. À 00:36, la confrontation des deux prétendants apparaît. La suite déroule les événements du lore. La voix originale est conservée.</p>
 </main>
 <script>
 "use strict";
-/* Ordre narratif : introduction, origines, guerre, trahison, Silence, Réveil, conclusion.
-   La scène de confrontation au trône commence exactement à 36 secondes. Les autres scènes
-   se répartissent avec des durées variables avant et après ce repère. */
+/* Avant 00:36, une seule image d'ouverture. La confrontation de succession commence à 36 secondes. Les autres scènes suivent ensuite. */
 const scenes=[
-{src:"images-v2/08_silence_cendres.png",chapter:"Prologue — ce que le royaume a enterré",caption:"Nous sommes les morts que le royaume a oubliés",weight:8},
-{src:"new/Sanctuaire du feu dans les montagnes enneigées-1 (1).png",chapter:"Aux origines — la Flamme de Kheon",caption:"Au cœur des montagnes brûle la Flamme que les anciens ont juré de garder",weight:11},
+{src:"images-v2/08_silence_cendres.png",chapter:"Ouverture — ce que le royaume a enterré",caption:"Nous ne sommes pas les héros du royaume. Nous sommes ce que le royaume a enterré.",weight:8},
+{src:"Confrontation au trône sous les bannières-12.png",chapter:"La division du royaume — la succession",caption:"À la mort de Mandural, Kaldrass et Galoregor se disputent l'avenir du royaume.",weight:10,fixedAt:36},
+{src:"new/Sanctuaire du feu dans les montagnes enneigées-1 (1).png",chapter:"Aux origines — la Flamme de Kheon",caption:"Au cœur des montagnes brûle la Flamme que les anciens ont juré de garder.",weight:10},
 {src:"images-v2/01_serment_kheon.png",chapter:"Le Serment de Kheon",caption:"Garder la Flamme. Protéger la Couronne. Préserver le secret.",weight:10},
-{src:"new/Veilleurs du château au crépuscule-4 (1).png",chapter:"La garde des souverains",caption:"Varkheon devient la garde personnelle de la Couronne",weight:8},
-{src:"new/Confrontation au trône sous les bannières-12 (1).png",chapter:"La division du royaume",caption:"La rivalité autour du trône brise l'unité d'Alidhan",weight:8,fixedAt:36},
+{src:"new/Veilleurs du château au crépuscule-4 (1).png",chapter:"La garde des souverains",caption:"Varkheon devient la garde personnelle de la Couronne.",weight:8},
 {src:"new/Bataille sous la pluie et les flammes-13 (1).png",chapter:"Les premières batailles",caption:"Royalistes et Exilés s'affrontent. La guerre commence.",weight:10},
-{src:"images-v2/02_annees_guerre.png",chapter:"Les années de guerre",caption:"Pendant huit années, les Veilleurs combattent aux côtés de Galoregor",weight:11},
+{src:"images-v2/02_annees_guerre.png",chapter:"Les années de guerre",caption:"Pendant huit années, les Veilleurs combattent aux côtés de Galoregor.",weight:11},
 {src:"new/Guerriers devant la forteresse embrumée-2 (1).png",chapter:"La fraternité des Royalistes",caption:"Moins nombreux, mais plus soudés. Ils tiennent les uns pour les autres.",weight:9},
-{src:"images-v2/03_nuit_tunnels.png",chapter:"La Nuit des Tunnels",caption:"Les défenseurs sont acculés sous les remparts de Nedmor",weight:10},
-{src:"images-v2/04_porte_cendre.png",chapter:"La trahison de Morvane",caption:"La Porte de Cendre s'ouvre de l'intérieur",weight:9},
+{src:"images-v2/03_nuit_tunnels.png",chapter:"La Nuit des Tunnels",caption:"Les défenseurs sont acculés sous les remparts de Nedmor.",weight:10},
+{src:"images-v2/04_porte_cendre.png",chapter:"La trahison de Morvane",caption:"La Porte de Cendre s'ouvre de l'intérieur.",weight:9},
 {src:"images-v2/05_siege_nedmor.png",chapter:"La chute de Nedmor",caption:"La capitale brûle. Aldric Var tombe et Galoregor doit fuir.",weight:9},
 {src:"new/Chevalier au crépuscule devant le château en flammes-7 (1).png",chapter:"Les huit années de Silence",caption:"Les portes de Var-Kheon se referment. Varkheon disparaît.",weight:10},
-{src:"images-v2/06_livre_veilles.png",chapter:"Le Livre des Veilles",caption:"Dans l'ombre, les Veilleurs observent le royaume et consignent son histoire",weight:10},
-{src:"new/Bataille sous la forteresse en flammes-11 (1).png",chapter:"La Nuit des Cendres",caption:"Huit ans plus tard, le royaume sombre à nouveau dans le chaos",weight:9},
-{src:"new/Roi et gardes dans la salle du trône-10 (1).png",chapter:"Le dernier appel du roi",caption:"Blessé et trahi, Galoregor confie le Sceau de Kheon",weight:9},
-{src:"new/Veilleur de la vallée sous l’orage-6 (1).png",chapter:"La route d'Aubin Corvin",caption:"Aubin traverse les lignes ennemies pour rejoindre le Bastion",weight:9},
-{src:"images-v2/07_forges.png",chapter:"Le Réveil des Forges",caption:"Les feux du Bastion sont rallumés",weight:10},
-{src:"new/Gardiens de la forteresse embrasée-8 (1).png",chapter:"Les portes s'ouvrent",caption:"Après huit années, les portes de Var-Kheon s'ouvrent enfin",weight:8},
-{src:"images-v2/09_veilleurs_retour.png",chapter:"Le retour des Veilleurs",caption:"Varkheon revient dans un royaume qui a changé",weight:10},
+{src:"images-v2/06_livre_veilles.png",chapter:"Le Livre des Veilles",caption:"Dans l'ombre, les Veilleurs observent le royaume et consignent son histoire.",weight:10},
+{src:"new/Bataille sous la forteresse en flammes-11 (1).png",chapter:"La Nuit des Cendres",caption:"Huit ans plus tard, le royaume sombre à nouveau dans le chaos.",weight:9},
+{src:"new/Roi et gardes dans la salle du trône-10 (1).png",chapter:"Le dernier appel du roi",caption:"Blessé et trahi, Galoregor confie le Sceau de Kheon.",weight:9},
+{src:"new/Veilleur de la vallée sous l’orage-6 (1).png",chapter:"La route d'Aubin Corvin",caption:"Aubin traverse les lignes ennemies pour rejoindre le Bastion.",weight:9},
+{src:"images-v2/07_forges.png",chapter:"Le Réveil des Forges",caption:"Les feux du Bastion sont rallumés.",weight:10},
+{src:"new/Gardiens de la forteresse embrasée-8 (1).png",chapter:"Les portes s'ouvrent",caption:"Après huit années, les portes de Var-Kheon s'ouvrent enfin.",weight:8},
+{src:"images-v2/09_veilleurs_retour.png",chapter:"Le retour des Veilleurs",caption:"Varkheon revient dans un royaume qui a changé.",weight:10},
 {src:"new/Serment des Flammes dans les Ruines-9 (1).png",chapter:"Le Serment des Trois Feux",caption:"Le Silence est brisé. La Veille recommence. Varkheon veille.",weight:11}
 ];
 const totalWeight=scenes.reduce((sum,s)=>sum+s.weight,0);
