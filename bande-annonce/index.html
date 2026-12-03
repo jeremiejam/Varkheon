@@ -9,39 +9,36 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 50% 5%,#281316 0,#0b0a0d 48%,#050507 100%);color:#e8e2dc;font-family:Georgia,"Times New Roman",serif}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background:radial-gradient(circle at 15% 80%,#a3261c 0 1px,transparent 2px),radial-gradient(circle at 80% 60%,#a3261c 0 1px,transparent 2px);background-size:120px 140px,170px 190px}
-nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;padding:1rem;background:#09090ceF;border-bottom:1px solid #633238;backdrop-filter:blur(12px)}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;padding:1rem;background:#09090cef;border-bottom:1px solid #633238;backdrop-filter:blur(12px)}
 a{color:#d8b7aa;text-decoration:none}a:hover{color:#fff}
-nav a{font: .75rem system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:.4rem .7rem}
-header{text-align:center;min-height:55vh;display:grid;place-content:center;padding:5rem 1.2rem 3rem}
-.kicker{font: .7rem system-ui,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#c79b91}
+nav a{font:.75rem system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:.4rem .7rem}
+header{text-align:center;min-height:45vh;display:grid;place-content:center;padding:4rem 1.2rem 2rem}
+.kicker{font:.7rem system-ui,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#c79b91}
 h1{font-size:clamp(3.2rem,10vw,7rem);font-weight:500;letter-spacing:.14em;margin:.22em 0;text-shadow:0 0 30px #8f151d}
-.subtitle{font: .8rem system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#c9c1bb}
-.motto{font-size:clamp(1.05rem,2.4vw,1.4rem);font-style:italic;line-height:1.7;color:#c9b9b2;max-width:42rem;margin:2rem auto 0}
-main{width:min(850px,calc(100% - 2rem));margin:0 auto;padding:2rem 0 7rem}
-.audio-panel{position:sticky;bottom:0;z-index:8;border:1px solid #704047;background:linear-gradient(135deg,#211518,#100e12);padding:1.5rem;margin:0 auto 4rem;box-shadow:0 15px 55px #0008}
-.audio-title{text-align:center;text-transform:uppercase;letter-spacing:.2em;font: .75rem system-ui,sans-serif;color:#d5b4aa;margin:0 0 1rem}
-audio{display:block;width:100%;accent-color:#a51e26}
-.hint{text-align:center;color:#a99b96;font: .75rem/1.6 system-ui,sans-serif;margin:1rem 0 0}
-#transcript{font-size:clamp(1.05rem,2vw,1.22rem);line-height:1.95}
-h2{text-align:center;font-size:clamp(1.5rem,4vw,2.25rem);font-weight:400;letter-spacing:.08em;color:#e0c3b7;margin:4rem 0 2rem;padding:1.3rem 0;border-block:1px solid #704047}
-p{margin:0 0 1.15rem}blockquote{border-left:2px solid #a43c42;padding:.5rem 1.2rem;color:#d3bdb4;font-style:italic;margin:1.5rem 0}
-footer{text-align:center;padding:3rem 1rem 6rem;color:#b9aaa3;background:#050507}
-footer strong{display:block;color:#ead5c9;font-size:clamp(1.4rem,4vw,2.4rem);font-weight:400;line-height:1.6}
-
-/* Galerie Varkheon */
-.gallery{width:min(1050px,calc(100% - 2rem));margin:0 auto 4rem;border:1px solid #704047;background:#100e12;padding:1rem;box-shadow:0 18px 55px #0009}
-.gallery-heading{text-align:center;color:#d5b4aa;text-transform:uppercase;letter-spacing:.2em;font: .75rem system-ui,sans-serif;margin:.2rem 0 1rem}
+.subtitle{font:.8rem system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#c9c1bb}
+.motto{font-size:clamp(1.05rem,2.4vw,1.4rem);font-style:italic;line-height:1.7;color:#c9b9b2;max-width:42rem;margin:1.5rem auto 0}
+main{width:min(1120px,calc(100% - 1.5rem));margin:0 auto;padding:1rem 0 7rem}
+.gallery{margin:0 auto 2rem;border:1px solid #704047;background:#100e12;padding:clamp(.6rem,2vw,1.2rem);box-shadow:0 18px 55px #0009}
+.gallery-heading{text-align:center;color:#d5b4aa;text-transform:uppercase;letter-spacing:.2em;font:.75rem system-ui,sans-serif;margin:.2rem 0 1rem}
 .gallery-frame{position:relative;overflow:hidden;aspect-ratio:16/9;background:#08080b;border:1px solid #493036}
-.gallery-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
-.gallery-frame img.active{opacity:1}
-.gallery-caption{text-align:center;color:#d8c5bd;font: .85rem system-ui,sans-serif;letter-spacing:.08em;margin:.85rem 0}
+.gallery-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.015);transition:opacity 1.15s ease,transform 7s ease}
+.gallery-frame img.active{opacity:1;transform:scale(1.055)}
+.gallery-caption{text-align:center;color:#e0c3b7;font:clamp(.8rem,1.5vw,.95rem) system-ui,sans-serif;letter-spacing:.1em;margin:.85rem 0 .45rem}
+.gallery-subcaption{text-align:center;color:#a99b96;font:.76rem system-ui,sans-serif;margin:0 0 1rem}
 .gallery-controls{display:flex;align-items:center;justify-content:center;gap:.8rem;flex-wrap:wrap}
 .gallery-controls button{background:#24171b;color:#e8e2dc;border:1px solid #704047;padding:.55rem .9rem;cursor:pointer}
-.gallery-dots{display:flex;justify-content:center;gap:.45rem}
-.gallery-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #c79b91;background:transparent}
-.gallery-dots button[aria-current="true"]{background:#c79b91}
-@media(prefers-reduced-motion:reduce){.gallery-frame img{transition:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.gallery-controls button:hover{background:#472027}
+.gallery-dots{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap}
+.gallery-dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid #c79b91;background:transparent}
+.gallery-dots button[aria-current="true"]{background:#c79b91;box-shadow:0 0 10px #a51e26}
+.audio-panel{position:sticky;bottom:0;z-index:8;border:1px solid #704047;background:linear-gradient(135deg,#211518f2,#100e12f2);backdrop-filter:blur(12px);padding:1rem 1.2rem;margin:0 auto 2rem;box-shadow:0 15px 55px #0008}
+.audio-title{text-align:center;text-transform:uppercase;letter-spacing:.2em;font:.75rem system-ui,sans-serif;color:#d5b4aa;margin:0 0 .8rem}
+audio{display:block;width:100%;accent-color:#a51e26}
+.hint{text-align:center;color:#a99b96;font:.72rem/1.6 system-ui,sans-serif;margin:.65rem 0 0}
+footer{text-align:center;padding:3rem 1rem 6rem;color:#b9aaa3;background:#050507}
+footer strong{display:block;color:#ead5c9;font-size:clamp(1.4rem,4vw,2.4rem);font-weight:400;line-height:1.6}
+@media(max-width:600px){header{min-height:38vh;padding-top:3rem}.gallery-controls{gap:.5rem}.gallery-controls button{padding:.5rem .65rem;font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.gallery-frame img{transition:opacity .2s ease;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -52,47 +49,44 @@ footer strong{display:block;color:#ead5c9;font-size:clamp(1.4rem,4vw,2.4rem);fon
 <div class="subtitle">Les Veilleurs de la Flamme</div>
 <p class="motto">« Nous ne sommes pas les héros du royaume.<br>Nous sommes ce que le royaume a enterré pour ne pas avoir à le regarder. »</p>
 </header>
-
 <main>
+<section class="gallery" aria-label="Montage cinématique Varkheon">
+  <p class="gallery-heading">Les chroniques en images</p>
+  <div class="gallery-frame">
+    <img class="active" src="./images/01-kheon-flamme.svg" alt="La Flamme de Kheon, au cœur du sanctuaire" loading="eager">
+    <img src="./images/02-guerre-alidhan.svg" alt="Les armées d'Alidhan se font face dans la guerre civile" loading="eager">
+    <img src="./images/03-nuit-tunnels.svg" alt="Les défenseurs se replient dans les tunnels de Nedmor" loading="eager">
+    <img src="./images/04-trahison-morvane.svg" alt="La Porte de Cendre s'ouvre par la trahison de Morvane" loading="eager">
+    <img src="./images/05-silence-cendres.svg" alt="Le Bastion oublié pendant les huit années du Silence" loading="eager">
+    <img src="./images/06-reveil-forges.svg" alt="Les forges de Var-Kheon sont rallumées" loading="eager">
+    <img src="./images/07-serment-veilleurs.svg" alt="Les nouveaux Veilleurs prêtent le serment des Trois Feux" loading="eager">
+  </div>
+  <p class="gallery-caption" aria-live="polite">La mémoire de Kheon</p>
+  <p class="gallery-subcaption"><span class="scene-time">00:00</span> · Scène 1 sur 7</p>
+  <div class="gallery-controls">
+    <button type="button" class="gallery-prev" aria-label="Scène précédente">← Précédent</button>
+    <div class="gallery-dots" aria-label="Choisir une scène">
+      <button type="button" aria-label="Scène 1 : La mémoire de Kheon" aria-current="true"></button>
+      <button type="button" aria-label="Scène 2 : Les années de guerre" aria-current="false"></button>
+      <button type="button" aria-label="Scène 3 : La Nuit des Tunnels" aria-current="false"></button>
+      <button type="button" aria-label="Scène 4 : La Porte de Cendre" aria-current="false"></button>
+      <button type="button" aria-label="Scène 5 : Les huit années du Silence" aria-current="false"></button>
+      <button type="button" aria-label="Scène 6 : Le réveil des forges" aria-current="false"></button>
+      <button type="button" aria-label="Scène 7 : Le serment des Veilleurs" aria-current="false"></button>
+    </div>
+    <button type="button" class="gallery-next" aria-label="Scène suivante">Suivant →</button>
+  </div>
+</section>
 <section class="audio-panel" aria-label="Narration audio">
 <p class="audio-title">Écouter la chronique — voix des Veilleurs</p>
 <audio controls preload="metadata">
 <source src="./Untitled.mp3" type="audio/mpeg">
 Votre navigateur ne prend pas en charge la lecture audio.
 </audio>
-<p class="hint">Les changements d’images suivent la progression de la narration. Utilise les flèches pour revoir une séquence.</p>
+<p class="hint">Les illustrations avancent automatiquement avec la narration. Tu peux aussi sélectionner une scène pour revenir directement à son passage.</p>
 </section>
-
-<section class="gallery" aria-label="Galerie cinématique Varkheon">
-  <p class="gallery-heading">Les chroniques en images</p>
-  <div class="gallery-frame">
-    <img class="active" src="./Capture%20d'%C3%A9cran%202026-12-02%20213624.png" alt="Séquence 1 — Varkheon" loading="eager">
-    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213641.png" alt="Séquence 2 — Varkheon" loading="lazy">
-    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213656.png" alt="Séquence 3 — Varkheon" loading="lazy">
-    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213712.png" alt="Séquence 4 — Varkheon" loading="lazy">
-    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213732.png" alt="Séquence 5 — Varkheon" loading="lazy">
-    <img src="./Capture%20d'%C3%A9cran%202026-12-02%20213750.png" alt="Séquence 6 — Varkheon" loading="lazy">
-  </div>
-  <p class="gallery-caption" aria-live="polite">Séquence 1 / 6</p>
-  <div class="gallery-controls">
-    <button type="button" class="gallery-prev" aria-label="Image précédente">← Précédent</button>
-    <div class="gallery-dots" aria-label="Choisir une illustration">
-      <button type="button" aria-label="Afficher la séquence 1" aria-current="true"></button>
-      <button type="button" aria-label="Afficher la séquence 2" aria-current="false"></button>
-      <button type="button" aria-label="Afficher la séquence 3" aria-current="false"></button>
-      <button type="button" aria-label="Afficher la séquence 4" aria-current="false"></button>
-      <button type="button" aria-label="Afficher la séquence 5" aria-current="false"></button>
-      <button type="button" aria-label="Afficher la séquence 6" aria-current="false"></button>
-    </div>
-    <button type="button" class="gallery-next" aria-label="Image suivante">Suivant →</button>
-  </div>
-</section>
-
 </main>
-
-
 <footer><strong>Varkheon ne plie pas.<br>Varkheon ne trahit pas.<br>Varkheon veille.</strong><p>Pour Galoregor. Pour Alidhan. Pour la Couronne.</p><a href="../chroniques/">Découvrir le LORE complet →</a></footer>
-
 <script>
 (()=>{
  const gallery=document.querySelector('.gallery');
@@ -101,17 +95,21 @@ Votre navigateur ne prend pas en charge la lecture audio.
  const images=[...gallery.querySelectorAll('.gallery-frame img')];
  const dots=[...gallery.querySelectorAll('.gallery-dots button')];
  const caption=gallery.querySelector('.gallery-caption');
- // Coupes placées près des grandes respirations de la narration (durée : 4 min 22 s).
- // Six temps du récit : introduction, guerre, trahison, Silence, réveil, serment.
- const sceneStarts=[0,39,86,133,177,215];
- const sceneTitles=['La chronique oubliée','La guerre du royaume','La Nuit des Tunnels','Les huit années du Silence','Le réveil des forges','Le serment des Veilleurs'];
+ const sceneTime=gallery.querySelector('.scene-time');
+ const sceneCount=gallery.querySelector('.gallery-subcaption');
+ // Repères de montage, choisis selon les grands mouvements du récit et non à intervalle fixe.
+ // Durées variables : 32 s, 38 s, 43 s, 38 s, 43 s, 37 s, puis le final.
+ const sceneStarts=[0,32,70,113,151,194,231];
+ const sceneTitles=['La mémoire de Kheon','Les années de guerre','La Nuit des Tunnels','La Porte de Cendre','Les huit années du Silence','Le réveil des forges','Le serment des Veilleurs'];
  let index=0;
  const formatTime=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
  function show(n){
    index=Math.max(0,Math.min(images.length-1,n));
    images.forEach((img,i)=>img.classList.toggle('active',i===index));
    dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===index?'true':'false'));
-   caption.textContent=sceneTitles[index]+' — Séquence '+(index+1)+' / '+images.length+' · '+formatTime(sceneStarts[index]);
+   caption.textContent=sceneTitles[index];
+   sceneTime.textContent=formatTime(sceneStarts[index]);
+   sceneCount.textContent='Scène '+(index+1)+' sur '+images.length;
  }
  function sceneAt(t){
    let next=0;
@@ -135,5 +133,4 @@ Votre navigateur ne prend pas en charge la lecture audio.
  show(0);
 })();
 </script>
-
 </body></html>
