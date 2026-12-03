@@ -94,39 +94,45 @@ Votre navigateur ne prend pas en charge la lecture audio.
 <footer><strong>Varkheon ne plie pas.<br>Varkheon ne trahit pas.<br>Varkheon veille.</strong><p>Pour Galoregor. Pour Alidhan. Pour la Couronne.</p><a href="../chroniques/">Découvrir le LORE complet →</a></footer>
 
 <script>
-(()=> {
+(()=>{
  const gallery=document.querySelector('.gallery');
  const audio=document.querySelector('.audio-panel audio');
  if(!gallery||!audio)return;
  const images=[...gallery.querySelectorAll('.gallery-frame img')];
  const dots=[...gallery.querySelectorAll('.gallery-dots button')];
  const caption=gallery.querySelector('.gallery-caption');
- // Repères narratifs (secondes depuis le début de la piste). Ajustables sans toucher au reste du lecteur.
- const sceneStarts=[0,34,78,121,166,215];
+ // Coupes placées près des grandes respirations de la narration (durée : 4 min 22 s).
+ // Six temps du récit : introduction, guerre, trahison, Silence, réveil, serment.
+ const sceneStarts=[0,39,86,133,177,215];
+ const sceneTitles=['La chronique oubliée','La guerre du royaume','La Nuit des Tunnels','Les huit années du Silence','Le réveil des forges','Le serment des Veilleurs'];
  let index=0;
+ const formatTime=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
  function show(n){
    index=Math.max(0,Math.min(images.length-1,n));
    images.forEach((img,i)=>img.classList.toggle('active',i===index));
    dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===index?'true':'false'));
-   caption.textContent='Séquence '+(index+1)+' / '+images.length;
+   caption.textContent=sceneTitles[index]+' — Séquence '+(index+1)+' / '+images.length+' · '+formatTime(sceneStarts[index]);
  }
- function sync(){
-   const t=audio.currentTime;
+ function sceneAt(t){
    let next=0;
    for(let i=1;i<sceneStarts.length;i++){if(t>=sceneStarts[i])next=i;else break;}
-   show(next);
+   return next;
+ }
+ function sync(){show(sceneAt(audio.currentTime));}
+ function seekToScene(n){
+   const target=Math.max(0,Math.min(images.length-1,n));
+   show(target);
+   if(Number.isFinite(audio.duration))audio.currentTime=Math.min(sceneStarts[target],Math.max(0,audio.duration-0.25));
  }
  audio.addEventListener('timeupdate',sync);
  audio.addEventListener('loadedmetadata',sync);
  audio.addEventListener('seeked',sync);
  audio.addEventListener('play',sync);
  audio.addEventListener('ended',()=>show(images.length-1));
- gallery.querySelector('.gallery-prev').addEventListener('click',()=>show(index-1));
- gallery.querySelector('.gallery-next').addEventListener('click',()=>show(index+1));
- dots.forEach((dot,i)=>dot.addEventListener('click',()=>{
-   show(i);
-   if(Number.isFinite(audio.duration))audio.currentTime=sceneStarts[i];
- }));
+ gallery.querySelector('.gallery-prev').addEventListener('click',()=>seekToScene(index-1));
+ gallery.querySelector('.gallery-next').addEventListener('click',()=>seekToScene(index+1));
+ dots.forEach((dot,i)=>dot.addEventListener('click',()=>seekToScene(i)));
+ show(0);
 })();
 </script>
 
