@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090c">
+<title>VARKHEON — La Chronique de Varkheon</title>
+<style>
+:root{--red:#a51e2b;--gold:#c4a878;--ink:#09090c}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#07070a;color:#eee}
+body{font-family:Georgia,"Times New Roman",serif;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35) 22%,rgba(0,0,0,.3) 50%,rgba(0,0,0,.35) 78%,rgba(0,0,0,.82)),linear-gradient(0deg,rgba(0,0,0,.58),rgba(0,0,0,.1)),url("./Forteresse%20gothique%20au%20c%C5%93ur%20des%20brumes-8.png") center/cover fixed no-repeat;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background:linear-gradient(90deg,rgba(0,0,0,.9),transparent 16%,transparent 84%,rgba(0,0,0,.9)),radial-gradient(ellipse at 50% 100%,transparent 20%,#000 100%);z-index:-1}
+.shell{width:min(1500px,100%);margin:auto;padding:16px clamp(12px,2.2vw,32px) 28px}
+.topbar{height:58px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(196,168,120,.25);padding:0 clamp(12px,2vw,30px);background:rgba(5,5,8,.78)}
+.brandmark{display:flex;align-items:center;gap:12px;min-width:250px}
+.flame{font-size:2rem;color:#c43b32;text-shadow:0 0 16px #a51e2b}
+.brandname{font-size:clamp(1.2rem,2.5vw,2rem);letter-spacing:.13em;color:#e6d9c8;line-height:1}
+.brandtag{font-size:.48rem;letter-spacing:.32em;color:#a98c70;margin-top:4px;text-transform:uppercase}
+nav{display:flex;align-items:center;gap:clamp(14px,4vw,58px);height:100%}
+nav a{height:100%;display:flex;align-items:center;text-decoration:none;color:#e1d8ce;font-size:.92rem;padding:0 8px;border-bottom:2px solid transparent}
+nav a.active{color:#e6a18b;border-color:#a51e2b}
+nav a:hover{color:#efb49c}
+.stage-wrap{position:relative;width:min(1180px,94%);margin:28px auto 0;padding:13px;border:1px solid #8e5839;box-shadow:0 0 0 1px rgba(165,30,43,.35),0 18px 70px #000;background:linear-gradient(135deg,rgba(72,34,25,.45),rgba(8,7,9,.9) 22%,rgba(8,7,9,.9) 78%,rgba(72,34,25,.45))}
+.stage-wrap:before,.stage-wrap:after{content:"✦";position:absolute;z-index:5;left:50%;transform:translateX(-50%);color:#c43b32;text-shadow:0 0 12px #a51e2b;font-size:25px;line-height:1}
+.stage-wrap:before{top:-14px}.stage-wrap:after{bottom:-14px}
+.stage{position:relative;overflow:hidden;aspect-ratio:16/9;background:#050507;border:1px solid rgba(196,168,120,.55);box-shadow:inset 0 0 35px #000}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.025);transition:opacity .9s ease,transform 12s ease;filter:brightness(.9) saturate(.94)}
+.stage>img.active{opacity:1;transform:scale(1)}
+.vignette{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.38) 23%,transparent 58%,rgba(0,0,0,.12));pointer-events:none}
+.scene-caption{position:absolute;left:clamp(18px,3vw,42px);right:60px;bottom:80px;z-index:2;text-shadow:0 2px 14px #000}
+.scene-caption small{display:block;color:#e1c18e;letter-spacing:.24em;text-transform:uppercase;font-size:.66rem;margin-bottom:7px}
+.scene-caption strong{font-weight:normal;font-size:clamp(1.2rem,2.8vw,2.2rem);letter-spacing:.035em}
+.player-overlay{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:12px clamp(12px,2vw,26px) 12px;background:linear-gradient(0deg,rgba(5,4,6,.99),rgba(5,4,6,.78));border-top:1px solid rgba(196,168,120,.28);display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center}
+.play{width:46px;height:46px;border-radius:50%;border:1px solid #c06a6e;background:linear-gradient(145deg,#681923,#170b0e);color:#fff;font-size:1.05rem;cursor:pointer;box-shadow:0 0 18px #3a0d13}
+.play:hover{background:#8b1e2b}
+.audio-meta strong{display:block;font-weight:normal;letter-spacing:.14em;font-size:.76rem}
+.audio-meta span{color:#c0b4a9;font:.7rem Arial,sans-serif}
+.counter{color:var(--gold);font:.72rem Arial,sans-serif;letter-spacing:.12em;white-space:nowrap}
+.seek-row{grid-column:2/4;display:flex;align-items:center;gap:12px}
+.progress{width:100%;accent-color:var(--red);cursor:pointer;height:5px}
+.time{display:flex;justify-content:space-between;color:#c0b8b0;font:.68rem Arial,sans-serif;white-space:nowrap;gap:10px}
+.skip{position:absolute;z-index:5;top:50%;transform:translateY(-50%);border:0;background:rgba(10,8,10,.22);color:#fff;width:38px;height:54px;font-size:2rem;cursor:pointer;opacity:.8;transition:.2s;text-shadow:0 2px 8px #000}
+.skip:hover{opacity:1;color:#e8c99a}.skip.prev{left:8px}.skip.next{right:8px}
+audio{display:none}
+.under{width:min(760px,94%);margin:19px auto 0;text-align:center}
+.rule{display:flex;align-items:center;justify-content:center;gap:14px;color:#c4a878;font:.72rem Arial,sans-serif;letter-spacing:.25em}
+.rule:before,.rule:after{content:"";width:54px;height:1px;background:linear-gradient(90deg,transparent,#a65b43)}
+.rule:after{transform:rotate(180deg)}
+.under h2{font-size:.86rem;font-weight:normal;letter-spacing:.28em;color:#d9b28f;margin:18px 0 6px}
+.under p{font-size:.9rem;font-style:italic;color:#9c9189;margin:0}
+@media(max-width:720px){.shell{padding:8px 8px 20px}.topbar{height:auto;min-height:54px;flex-wrap:wrap;gap:8px;padding:8px}.brandmark{min-width:0}nav{width:100%;justify-content:space-between;gap:4px;height:36px}nav a{font-size:.68rem;padding:0 4px}.stage-wrap{width:100%;margin-top:20px;padding:7px}.stage{aspect-ratio:4/5;min-height:470px}.scene-caption{bottom:112px;left:16px;right:44px}.player-overlay{grid-template-columns:42px 1fr auto;gap:8px;padding:10px}.play{width:40px;height:40px}.audio-meta strong{font-size:.62rem;letter-spacing:.07em}.audio-meta span,.counter{font-size:.62rem}.seek-row{grid-column:1/4;gap:8px}.skip{width:30px}.under h2{font-size:.75rem;letter-spacing:.18em}.under p{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.stage>img{transition:none}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="topbar">
+ <a class="brandmark" href="../" aria-label="Varkheon accueil" style="text-decoration:none">
+  <span class="flame">♨</span><span><span class="brandname">VARKHEON</span><span class="brandtag">Les Veilleurs de la Flamme</span></span>
+ </a>
+ <nav aria-label="Navigation principale">
+  <a href="./" class="active">Voix Off</a><a href="../chroniques/">Lore Complet</a><a href="../chroniques-de-varkheon/">Chroniques de Varkheon</a>
+ </nav>
+</header>
+<section class="stage-wrap" aria-label="Chronique illustrée de Varkheon">
+ <div class="stage">
+  <img id="scene-image" class="active" src="0,00-0,07.png" alt="Les voyageurs face à la forteresse">
+  <div class="vignette"></div>
+  <button class="skip prev" id="prev" type="button" aria-label="Scène précédente">‹</button>
+  <button class="skip next" id="next" type="button" aria-label="Scène suivante">›</button>
+  <div class="scene-caption" aria-live="polite"><small id="chapter">La mémoire de Kheon</small><strong id="caption">Là où tout a commencé</strong></div>
+  <div class="player-overlay">
+   <button class="play" id="play" type="button" aria-label="Lire la narration">▶</button>
+   <div class="audio-meta"><strong>LA CHRONIQUE DE VARKHEON</strong><span>Un récit en images des origines, de la chute et du réveil des Veilleurs.</span></div>
+   <div class="counter" id="counter">01 / 22</div>
+   <div class="seek-row"><input class="progress" id="progress" type="range" min="0" max="1" value="0" step="0.1" aria-label="Position dans la narration"><div class="time"><span id="current">00:00</span><span id="duration">--:--</span></div></div>
+  </div>
+ </div>
+</section>
+<audio id="audio" preload="metadata" src="heygen-voice-feodore-atkin-une-voix-parfaite-pour-evil-le-chat-nous-ne-sommes-pas-les.mp3"></audio>
+<section class="under"><div class="rule"><span id="under-counter">1 / 22</span></div><h2>LA CHRONIQUE DE VARKHEON</h2><p>Un récit en images des origines, de la chute et du réveil des Veilleurs.</p></section>
+</main>
+<script>
+"use strict";
+/* Les bornes proviennent directement des noms des 22 images : chaque scène commence et finit au timecode indiqué. */
+const scenes=[
+ {src:"0,00-0,07.png",start:0,end:7,chapter:"La mémoire de Kheon",caption:"Là où tout a commencé"},
+ {src:"0.07-0.10.png",start:7,end:10,chapter:"Le sanctuaire",caption:"La Flamme veille au cœur des montagnes"},
+ {src:"0.10-0.34.png",start:10,end:34,chapter:"Le serment des Veilleurs",caption:"Un serment unit ceux qui veillent sur le royaume"},
+ {src:"0.34-0.42.png",start:34,end:42,chapter:"La succession",caption:"Le royaume se déchire autour du pouvoir"},
+ {src:"0.42-0.48.png",start:42,end:48,chapter:"La menace grandit",caption:"L'ombre gagne les forteresses"},
+ {src:"0.48-0.52.png",start:48,end:52,chapter:"La guerre",caption:"Les bannières se dressent face à face"},
+ {src:"0.52-1.05.png",start:52,end:65,chapter:"Le siège",caption:"Les armées marchent vers les remparts"},
+ {src:"1.05-1.14.png",start:65,end:74,chapter:"Les défenseurs",caption:"Les Veilleurs tiennent leur position"},
+ {src:"1.14-1.22.png",start:74,end:82,chapter:"La brèche",caption:"Les flammes dévorent les passages"},
+ {src:"1.22-1.31.png",start:82,end:91,chapter:"La forteresse assiégée",caption:"La défense vacille sous les assauts"},
+ {src:"1.31-1.34.png",start:91,end:94,chapter:"Le conseil",caption:"Les décisions se prennent dans l'ombre"},
+ {src:"1.34-1.43.png",start:94,end:103,chapter:"Le rituel",caption:"Une puissance ancienne se réveille"},
+ {src:"1.43-1.52.png",start:103,end:112,chapter:"Le Livre des Veilles",caption:"La mémoire des anciens traverse les âges"},
+ {src:"1.52-2.20.png",start:112,end:140,chapter:"Le temps du silence",caption:"Les survivants demeurent, malgré la chute"},
+ {src:"2.20-2.29.png",start:140,end:149,chapter:"Le retour",caption:"Un Veilleur se tient à nouveau face au royaume"},
+ {src:"2.29-2.35.png",start:149,end:155,chapter:"Le réveil des forges",caption:"Le feu reprend vie dans les forges"},
+ {src:"2.35-2.46.png",start:155,end:166,chapter:"Le rassemblement",caption:"Les Veilleurs répondent à l'appel"},
+ {src:"2.46-3.02.png",start:166,end:182,chapter:"Les portes s'ouvrent",caption:"Les bannières reprennent la route de Var-Kheon"},
+ {src:"3.02-3.10.png",start:182,end:190,chapter:"Le retour à Var-Kheon",caption:"Les portes s'ouvrent aux survivants"},
+ {src:"3.10-3.28.png",start:190,end:208,chapter:"Le serment renouvelé",caption:"La Flamme rassemble ceux qui restent"},
+ {src:"3.28.3.38.png",start:208,end:218,chapter:"Le royaume",caption:"Le pouvoir observe le retour des Veilleurs"},
+ {src:"3.38-3.42.png",start:218,end:222,chapter:"Varkheon",caption:"Les Veilleurs de la Flamme"}
+];
+const audio=document.getElementById("audio"),image=document.getElementById("scene-image"),progress=document.getElementById("progress"),playButton=document.getElementById("play");
+let currentScene=-1;
+function fmt(t){if(!Number.isFinite(t))return"--:--";return String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0")}
+function sceneIndexAt(t){let i=0;for(let n=1;n<scenes.length;n++){if(t>=scenes[n].start)i=n;else break;}return i}
+function showScene(i){i=Math.max(0,Math.min(scenes.length-1,i));if(i===currentScene)return;currentScene=i;const s=scenes[i];image.classList.remove("active");image.onload=()=>image.classList.add("active");image.src=s.src;if(image.complete)image.classList.add("active");image.alt=s.caption;document.getElementById("chapter").textContent=s.chapter;document.getElementById("caption").textContent=s.caption;document.getElementById("counter").textContent=String(i+1).padStart(2,"0")+" / "+scenes.length;document.getElementById("under-counter").textContent=(i+1)+" / "+scenes.length;}
+function sync(){const t=audio.currentTime||0;showScene(sceneIndexAt(t));if(Number.isFinite(audio.duration)&&audio.duration>0){progress.max=audio.duration;progress.value=t;}document.getElementById("current").textContent=fmt(t);}
+audio.addEventListener("loadedmetadata",()=>{progress.max=audio.duration;document.getElementById("duration").textContent=fmt(audio.duration);sync()});
+audio.addEventListener("timeupdate",sync);audio.addEventListener("seeked",sync);
+audio.addEventListener("play",()=>{playButton.textContent="Ⅱ";playButton.setAttribute("aria-label","Mettre la narration en pause")});
+audio.addEventListener("pause",()=>{playButton.textContent="▶";playButton.setAttribute("aria-label","Lire la narration")});
+playButton.addEventListener("click",()=>{if(audio.paused){const p=audio.play();if(p&&p.catch)p.catch(()=>{document.getElementById("chapter").textContent="Lecture impossible";document.getElementById("caption").textContent="Vérifie la présence du fichier audio dans le dossier"});}else audio.pause();});
+progress.addEventListener("input",()=>{if(Number.isFinite(audio.duration)){audio.currentTime=Number(progress.value);sync();}});
+document.getElementById("prev").addEventListener("click",()=>{const i=Math.max(0,currentScene-1);audio.currentTime=scenes[i].start;showScene(i)});
+document.getElementById("next").addEventListener("click",()=>{const i=Math.min(scenes.length-1,currentScene+1);audio.currentTime=scenes[i].start;showScene(i)});
+showScene(0);
+</script>
+</body></html>

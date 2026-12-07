@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090c"><title>Varkheon — Chroniques intégrales</title>
+<style>
+:root{--red:#a51e2b;--gold:#c4a878}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.4) 22%,rgba(0,0,0,.34) 50%,rgba(0,0,0,.4) 78%,rgba(0,0,0,.84)),linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.12)),url("../bande-annonce/Forteresse%20gothique%20au%20c%C5%93ur%20des%20brumes-8.png") center/cover fixed no-repeat;color:#e8e2dc;font-family:Georgia,"Times New Roman",serif}
+a{color:#d8b7aa;text-decoration:none}a:hover{color:#fff}
+.topbar{height:58px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(196,168,120,.25);padding:0 clamp(12px,2vw,30px);background:rgba(5,5,8,.82);backdrop-filter:blur(8px)}
+.brandmark{display:flex;align-items:center;gap:12px;min-width:250px;text-decoration:none}.flame{font-size:2rem;color:#c43b32;text-shadow:0 0 16px #a51e2b}
+.brandname{display:block;font-size:clamp(1.2rem,2.5vw,2rem);letter-spacing:.13em;color:#e6d9c8;line-height:1}.brandtag{display:block;font-size:.48rem;letter-spacing:.32em;color:#a98c70;margin-top:4px;text-transform:uppercase}
+nav{display:flex;align-items:center;gap:clamp(14px,4vw,58px);height:100%;position:sticky;top:auto;justify-content:flex-end;flex-wrap:nowrap;padding:0 1rem;background:rgba(5,5,8,.82);border:0;backdrop-filter:none}
+nav a{height:100%;display:flex;align-items:center;text-decoration:none;color:#e1d8ce;font-size:.92rem;padding:0 8px;border-bottom:2px solid transparent;font-family:Georgia,serif;letter-spacing:0;text-transform:none}
+nav a.active{color:#e6a18b;border-color:#a51e2b}nav a:hover{color:#efb49c}
+.page-shell{width:min(1500px,100%);margin:auto;padding:16px clamp(12px,2.2vw,32px) 28px}
+.frame{position:relative;width:min(1180px,94%);margin:28px auto 0;padding:13px;border:1px solid #8e5839;box-shadow:0 0 0 1px rgba(165,30,43,.35),0 18px 70px #000;background:linear-gradient(135deg,rgba(72,34,25,.45),rgba(8,7,9,.9) 22%,rgba(8,7,9,.9) 78%,rgba(72,34,25,.45))}
+.frame:before,.frame:after{content:"✦";position:absolute;z-index:5;left:50%;transform:translateX(-50%);color:#c43b32;text-shadow:0 0 12px #a51e2b;font-size:25px;line-height:1}.frame:before{top:-14px}.frame:after{bottom:-14px}
+header.pagehead{text-align:center;padding:2.5rem 1rem 2rem}.kicker{font:.7rem system-ui,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:#c79b91}h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:500;letter-spacing:.13em;margin:.3em 0;text-shadow:0 0 30px #8f151d}.subtitle{font:.8rem system-ui,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:#c9c1bb}.intro{font-style:italic;color:#c9b9b2;font-size:1.1rem;margin:1.5rem auto;max-width:45rem}
+main{width:min(1050px,calc(100% - 2rem));margin:0 auto 4rem;padding:2rem clamp(1rem,3vw,2rem) 4rem;background:rgba(8,7,9,.88);border:1px solid rgba(196,168,120,.45);box-shadow:0 18px 55px #0009}
+.tools{display:flex;justify-content:center;align-items:center;gap:.8rem;flex-wrap:wrap;margin:0 0 3rem;padding:1rem;background:#171216;border:1px solid #573238}
+input{width:min(330px,100%);padding:.7rem;background:#09090c;color:#eee;border:1px solid #665052;border-radius:2px}button{padding:.7rem 1rem;background:#24171b;color:#e8e2dc;border:1px solid #704047;cursor:pointer;font:.75rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}button:hover{background:#3a2026}
+#contents{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin-bottom:3rem}#contents a{border:1px solid #573238;padding:.45rem .7rem;font:.7rem system-ui,sans-serif;color:#cdb4aa}
+#lore{font-size:clamp(1.03rem,2vw,1.2rem);line-height:1.95}#lore h2{text-align:center;font-size:clamp(1.45rem,3.8vw,2.1rem);font-weight:400;letter-spacing:.06em;color:#e0c3b7;margin:4.5rem 0 2rem;padding:1.2rem 0;border-block:1px solid #704047}#lore h3{color:#d8b8ac;font-size:1.35rem;font-weight:400;margin:3rem 0 1rem}#lore p{margin:0 0 1.15rem}#lore blockquote{border-left:2px solid #a43c42;padding:.5rem 1.2rem;color:#d3bdb4;font-style:italic;margin:1.5rem 0}#lore ul{color:#d1c8c2;padding-left:1.6rem}#lore strong{color:#f0d7ca}#lore hr{border:0;text-align:center;margin:4rem 0}#lore hr:after{content:"✦  ✦  ✦";color:#a94a4b}#status{text-align:center;color:#b9aaa3;font:.75rem system-ui,sans-serif}
+.gallery{width:100%;margin:0 auto 3rem;border:1px solid #704047;background:#100e12;padding:1rem;box-shadow:0 18px 55px #0009}.gallery-heading{text-align:center;color:#d5b4aa;text-transform:uppercase;letter-spacing:.2em;font:.75rem system-ui,sans-serif;margin:.2rem 0 1rem}.gallery-frame{position:relative;overflow:hidden;aspect-ratio:16/9;background:#08080b;border:1px solid #493036}.gallery-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}.gallery-frame img.active{opacity:1}.gallery-caption{text-align:center;color:#d8c5bd;font:.85rem system-ui,sans-serif;letter-spacing:.08em;margin:.85rem 0}.gallery-controls{display:flex;align-items:center;justify-content:center;gap:.8rem;flex-wrap:wrap}.gallery-controls button{background:#24171b;color:#e8e2dc;border:1px solid #704047;padding:.55rem .9rem;cursor:pointer}.gallery-dots{display:flex;justify-content:center;gap:.45rem}.gallery-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #c79b91;background:transparent}.gallery-dots button[aria-current="true"]{background:#c79b91}
+footer{text-align:center;padding:2rem 1rem 4rem;color:#b9aaa3}
+@media(max-width:720px){.page-shell{padding:8px}.topbar{height:auto;min-height:54px;flex-wrap:wrap;gap:8px;padding:8px}.brandmark{min-width:0}nav{width:100%;justify-content:space-between;gap:4px;height:36px;padding:0}nav a{font-size:.68rem;padding:0 4px}header.pagehead{padding:2rem .5rem 1rem}main{width:100%;padding:1rem .7rem 3rem}.gallery{padding:.5rem}}
+@media(prefers-reduced-motion:reduce){.gallery-frame img{transition:none}html{scroll-behavior:auto}}
+</style></head>
+<body><div class="page-shell"><header class="topbar"><a class="brandmark" href="../bande-annonce/" style="text-decoration:none"><span class="flame">♨</span><span><span class="brandname">VARKHEON</span><span class="brandtag">Les Veilleurs de la Flamme</span></span></a><nav aria-label="Navigation principale"><a href="../bande-annonce/">Voix Off</a><a class="active" href="./">Lore Complet</a><a href="../chroniques-de-varkheon/">Chroniques RP</a></nav></header>
+<header class="pagehead"><div class="kicker">Archives secrètes · Var-Kheon</div><h1>LES CHRONIQUES</h1><div class="subtitle">Le LORE intégral de Varkheon</div><p class="intro">L'histoire des Veilleurs de la Flamme, de leurs origines à leur retour. L'intégralité du récit, sans narration audio.</p></header>
+
+<section class="gallery" aria-label="Galerie des huit captures de Varkheon">
+  <p class="gallery-heading">Les chroniques en images</p>
+  <div class="gallery-frame">
+    <img class="active" src="../bande-annonce/Capture%20d'%C3%A9cran%202026-12-02%20213624.png" alt="Capture de Varkheon 1 sur 8" loading="eager">
+    <img src="../bande-annonce/Capture%20d'%C3%A9cran%202026-12-02%20213641.png" alt="Capture de Varkheon 2 sur 8" loading="lazy">
+    <img src="../bande-annonce/Capture%20d'%C3%A9cran%202026-12-02%20213656.png" alt="Capture de Varkheon 3 sur 8" loading="lazy">
+    <img src="../bande-annonce/Capture%20d'%C3%A9cran%202026-12-02%20213712.png" alt="Capture de Varkheon 4 sur 8" loading="lazy">
+    <img src="../bande-annonce/Capture%20d'%C3%A9cran%202026-12-02%20213732.png" alt="Capture de Varkheon 5 sur 8" loading="lazy">
+    <img src="../bande-annonce/Capture%20d'%C3%A9cran%202026-12-02%20213750.png" alt="Capture de Varkheon 6 sur 8" loading="lazy">
+    <img src="../bande-annonce/Capture%20d'%C3%A9cran%202026-12f-02%20213750.png" alt="Capture de Varkheon 7 sur 8" loading="lazy">
+    <img src="../bande-annonce/f.png" alt="Capture de Varkheon 8 sur 8" loading="lazy">
+  </div>
+  <p class="gallery-caption" aria-live="polite">Capture 1 / 8</p>
+  <div class="gallery-controls">
+    <button type="button" class="gallery-prev" aria-label="Image précédente">← Précédent</button>
+    <div class="gallery-dots" aria-label="Choisir une illustration">
+      <button type="button" aria-label="Afficher l'image 1" aria-current="true"></button>
+      <button type="button" aria-label="Afficher l'image 2" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 3" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 4" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 5" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 6" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 7" aria-current="false"></button>
+      <button type="button" aria-label="Afficher l'image 8" aria-current="false"></button>
+    </div>
+    <button type="button" class="gallery-next" aria-label="Image suivante">Suivant →</button>
+    <button type="button" class="gallery-pause" aria-pressed="false">Pause</button>
+  </div>
+</section>
+
+<main><div class="tools"><input id="search" type="search" placeholder="Rechercher dans les chroniques…"><button id="clear">Effacer</button><button id="top">Retour en haut ↑</button></div><div id="contents" aria-label="Sommaire des chapitres"></div><p id="status">Chargement des archives…</p><article id="lore"></article></main>
+<footer><a href="../bande-annonce/">← Revenir à la bande-annonce</a><p>Varkheon ne plie pas. Varkheon ne trahit pas. Varkheon veille.</p></footer>
+<script>
+const article=document.getElementById('lore'),status=document.getElementById('status'),contents=document.getElementById('contents');let source='';
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');}
+function render(md){const lines=md.replace(/\r/g,'').split('\n');let html='',list=false;for(const raw of lines){const line=raw.trim();if(line.startsWith('- ')){if(!list){html+='<ul>';list=true;}html+='<li>'+inline(line.slice(2))+'</li>';continue;}if(list){html+='</ul>';list=false;}if(!line)continue;if(line==='---'){html+='<hr>';continue;}if(line.startsWith('# ')){html+='<h2>'+inline(line.slice(2))+'</h2>';continue;}if(line.startsWith('## ')){html+='<h3>'+inline(line.slice(3))+'</h3>';continue;}if(line.startsWith('> ')){html+='<blockquote>'+inline(line.slice(2))+'</blockquote>';continue;}html+='<p>'+inline(line)+'</p>';}if(list)html+='</ul>';article.innerHTML=html;const headings=[...article.querySelectorAll('h2')];contents.innerHTML='';headings.forEach((h,i)=>{const id='chapter-'+i;h.id=id;const a=document.createElement('a');a.href='#'+id;a.textContent=h.textContent;contents.appendChild(a);});status.textContent='Archives chargées · '+headings.length+' sections';}
+async function load(){try{const r=await fetch('../LORE');if(!r.ok)throw Error('HTTP '+r.status);source=await r.text();render(source);}catch(e){status.textContent='Impossible de charger le fichier LORE à la racine du dépôt.';}}
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.trim().toLocaleLowerCase('fr');if(!q){render(source);return;}const nodes=[...article.querySelectorAll('p,li,blockquote,h2,h3')];nodes.forEach(n=>{n.style.display=n.textContent.toLocaleLowerCase('fr').includes(q)?'':'none';});status.textContent='Résultats de recherche dans les chroniques';});
+document.getElementById('clear').addEventListener('click',()=>{document.getElementById('search').value='';render(source);});document.getElementById('top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));load();
+</script>
+<script>
+(()=>{
+ const gallery=document.querySelector('.gallery'); if(!gallery)return;
+ const images=[...gallery.querySelectorAll('.gallery-frame img')];
+ const dots=[...gallery.querySelectorAll('.gallery-dots button')];
+ const caption=gallery.querySelector('.gallery-caption');
+ const pause=gallery.querySelector('.gallery-pause');
+ let index=0, timer=null, paused=false;
+ function show(n){index=(n+images.length)%images.length;images.forEach((img,i)=>img.classList.toggle('active',i===index));dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===index?'true':'false'));caption.textContent='Capture '+(index+1)+' / '+images.length;}
+ function stop(){if(timer){clearInterval(timer);timer=null;}}
+ function start(){stop();if(!paused)timer=setInterval(()=>show(index+1),6000);}
+ gallery.querySelector('.gallery-prev').addEventListener('click',()=>{show(index-1);start();});
+ gallery.querySelector('.gallery-next').addEventListener('click',()=>{show(index+1);start();});
+ dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start();}));
+ pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'Reprendre':'Pause';pause.setAttribute('aria-pressed',String(paused));if(paused)stop();else start();});
+ gallery.addEventListener('mouseenter',stop); gallery.addEventListener('mouseleave',start);
+ gallery.addEventListener('focusin',stop); gallery.addEventListener('focusout',start);
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;pause.textContent='Reprendre';pause.setAttribute('aria-pressed','true');}
+ start();
+})();
+</script>
+
+</div></body></html>
