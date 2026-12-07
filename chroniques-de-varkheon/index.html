@@ -29,6 +29,19 @@ h2{text-align:center;font-size:clamp(1.35rem,3vw,2rem);font-weight:400;letter-sp
 .dialogue{color:#e9c5ad!important;font-style:italic;padding-left:18px;border-left:2px solid #a43c42}
 .closing{text-align:center;color:#c4a878;letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;margin:32px 0 0}
 footer{text-align:center;color:#b9aaa3;font-size:.82rem;padding:0 12px 34px}
+.chronicle-layout{display:grid;grid-template-columns:minmax(210px,260px) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.chronicle-sidebar{position:sticky;top:18px;padding:18px 14px;background:rgba(18,13,16,.88);border:1px solid rgba(196,168,120,.35)}
+.sidebar-title{font: .68rem system-ui,sans-serif;letter-spacing:.28em;color:#c47d72;text-transform:uppercase;padding:0 6px 14px;border-bottom:1px solid rgba(196,168,120,.3);margin-bottom:12px}
+.chronicle-tab{display:block;width:100%;text-align:left;padding:13px 11px;margin:5px 0;background:transparent;border:1px solid transparent;color:#d7c8c0;font: .83rem/1.45 Georgia,serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.chronicle-tab:hover{background:rgba(70,35,39,.45);border-color:rgba(196,168,120,.25)}
+.chronicle-tab.active{background:rgba(95,35,43,.35);border-color:#8e5839;color:#ffe3d0}
+.chronicle-content{min-width:0}
+.chronicle-panel[hidden]{display:none}
+.chronicle-panel .chapter{max-width:none;margin:0}
+.coming-soon{min-height:260px;display:flex;flex-direction:column;justify-content:center}
+.coming-soon p{color:#c9b9b2}
+@media(max-width:760px){.chronicle-layout{grid-template-columns:1fr}.chronicle-sidebar{position:static}.chronicle-tab{display:inline-block;width:auto;max-width:100%;margin:4px}.chronicle-sidebar{padding:12px}.sidebar-title{padding-bottom:10px}}
+
 @media(max-width:700px){.topbar{align-items:flex-start;flex-direction:column}.topbar nav{width:100%;justify-content:space-between;gap:5px}.topbar nav a{font-size:.72rem}.shell{width:calc(100% - 16px);margin:14px auto 30px;padding:18px 12px}.chapter{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -48,6 +61,14 @@ footer{text-align:center;color:#b9aaa3;font-size:.82rem;padding:0 12px 34px}
 <p class="intro">Chaque chapitre témoigne d'une étape de notre retour. Les dates marquent le fil de notre histoire, au rythme de nos serments, de nos alliances et de nos conquêtes.</p>
 </header>
 
+<div class="chronicle-layout">
+<aside class="chronicle-sidebar" aria-label="Sous-menu des chroniques">
+<div class="sidebar-title">LES CHRONIQUES</div>
+<button class="chronicle-tab active" type="button" data-chronicle="rikimaru" aria-current="page">Les chroniques de Rikimaru</button>
+<button class="chronicle-tab" type="button" data-chronicle="mephis">Les chroniques de Mephis</button>
+</aside>
+<section class="chronicle-content">
+<div class="chronicle-panel active" id="panel-rikimaru">
 <article class="chapter" id="chapitre-1">
 <div class="chapter-top"><span class="chapter-number">Chapitre I</span><time datetime="2026-12-07">7 décembre 2026</time></div>
 <h2>Le serment renouvelé</h2>
@@ -65,7 +86,28 @@ footer{text-align:center;color:#b9aaa3;font-size:.82rem;padding:0 12px 34px}
 <p>Et cette fois, Varkheon ne laisserait personne lui arracher la Couronne.</p>
 <div class="closing">Pour la Couronne · Pour Alidhan · Pour Varkheon</div>
 </article>
+</div>
+<div class="chronicle-panel" id="panel-mephis" hidden>
+<article class="chapter coming-soon">
+<div class="chapter-number">Chronique à venir</div>
+<h2>Les chroniques de Mephis</h2>
+<p>Cette histoire sera écrite prochainement. Les aventures de Mephis trouveront ici leur place dans les archives de Varkheon.</p>
+</article>
+</div>
+</section>
+</div>
 </main>
 <footer><a href="../">Retour à l'accueil</a><p>Varkheon ne plie pas. Varkheon ne trahit pas. Varkheon veille.</p></footer>
+<script>
+(()=> {
+ const tabs=[...document.querySelectorAll('.chronicle-tab')];
+ const panels=[...document.querySelectorAll('.chronicle-panel')];
+ tabs.forEach(tab=>tab.addEventListener('click',()=>{
+  const selected=tab.dataset.chronicle;
+  tabs.forEach(item=>{const active=item===tab;item.classList.toggle('active',active);if(active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');});
+  panels.forEach(panel=>{const active=panel.id==='panel-'+selected;panel.hidden=!active;panel.classList.toggle('active',active);});
+ }));
+})();
+</script>
 </body>
 </html>
