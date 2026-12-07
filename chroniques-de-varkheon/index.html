@@ -40,7 +40,7 @@ footer{text-align:center;color:#b9aaa3;font-size:.82rem;padding:0 12px 34px}
 .chronicle-panel .chapter{max-width:none;margin:0}
 .coming-soon{min-height:260px;display:flex;flex-direction:column;justify-content:center}
 .coming-soon p{color:#c9b9b2}
-@media(max-width:760px){.chronicle-layout{flex-direction:column!important}.chronicle-sidebar{width:100%!important;flex-basis:auto!important}.chronicle-sidebar{position:static}.chronicle-tab{display:inline-block;width:auto;max-width:100%;margin:4px}.chronicle-sidebar{padding:12px}.sidebar-title{padding-bottom:10px}}
+@media(max-width:760px){.chronicle-layout{flex-direction:column!important}.chronicle-sidebar{position:static!important;top:auto!important;width:100%!important;flex-basis:auto!important}.chronicle-sidebar{position:static}.chronicle-tab{display:inline-block;width:auto;max-width:100%;margin:4px}.chronicle-sidebar{padding:12px}.sidebar-title{padding-bottom:10px}}
 
 @media(max-width:700px){.topbar{align-items:flex-start;flex-direction:column}.topbar nav{width:100%;justify-content:space-between;gap:5px}.topbar nav a{font-size:.72rem}.shell{width:calc(100% - 16px);margin:14px auto 30px;padding:18px 12px}.chapter{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -62,7 +62,7 @@ footer{text-align:center;color:#b9aaa3;font-size:.82rem;padding:0 12px 34px}
 </header>
 
 <div class="chronicle-layout" style="display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:28px!important;width:100%!important;">
-<aside class="chronicle-sidebar" aria-label="Sous-menu des chroniques" style="display:block!important;flex:0 0 240px!important;width:240px!important;min-width:210px!important;position:relative!important;visibility:visible!important;opacity:1!important;padding:18px 14px;background:rgba(18,13,16,.98);border:1px solid #a36a50;">
+<aside class="chronicle-sidebar" aria-label="Sous-menu des chroniques" style="display:block!important;flex:0 0 240px!important;width:240px!important;min-width:210px!important;position:sticky!important;top:18px!important;align-self:flex-start!important;visibility:visible!important;opacity:1!important;z-index:5!important;padding:18px 14px;background:rgba(18,13,16,.98);border:1px solid #a36a50;">
 <div class="sidebar-title">LES CHRONIQUES</div>
 <button class="chronicle-tab active" style="display:block;width:100%;text-align:left;padding:13px 11px;margin:5px 0;background:rgba(95,35,43,.35);border:1px solid #8e5839;color:#ffe3d0;font: .83rem/1.45 Georgia,serif;letter-spacing:0;text-transform:none;cursor:pointer;" type="button" data-chronicle="rikimaru" aria-current="page">Les chroniques de Rikimaru</button>
 <button class="chronicle-tab" style="display:block;width:100%;text-align:left;padding:13px 11px;margin:5px 0;background:transparent;border:1px solid transparent;color:#d7c8c0;font: .83rem/1.45 Georgia,serif;letter-spacing:0;text-transform:none;cursor:pointer;" type="button" data-chronicle="mephis">Les chroniques de Mephis</button>
