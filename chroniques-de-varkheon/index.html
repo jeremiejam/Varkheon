@@ -44,15 +44,36 @@ footer{text-align:center;color:#b9aaa3;font-size:.82rem;padding:0 12px 34px}
 
 @media(max-width:700px){.topbar{align-items:flex-start;flex-direction:column}.topbar nav{width:100%;justify-content:space-between;gap:5px}.topbar nav a{font-size:.72rem}.shell{width:calc(100% - 16px);margin:14px auto 30px;padding:18px 12px}.chapter{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Navigation harmonisée avec les pages Voix Off et Histoire */
+.nav-shell{width:min(1500px,100%);margin:8px auto 0;padding:0 clamp(12px,2.2vw,32px)}
+.topbar{height:58px;min-height:58px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:0;padding:0 clamp(12px,2vw,30px);background:rgba(5,5,8,.82);backdrop-filter:blur(8px);border-bottom:1px solid rgba(196,168,120,.25)}
+.brandmark{display:flex;align-items:center;gap:12px;min-width:250px;text-decoration:none}
+.flame{font-size:2rem;color:#c43b32;text-shadow:0 0 16px #a51e2b}
+.brandname{display:block;font-size:clamp(1.2rem,2.5vw,2rem);letter-spacing:.13em;color:#e6d9c8;line-height:1}
+.brandtag{display:block;font-size:.48rem;letter-spacing:.32em;color:#a98c70;margin-top:4px;text-transform:uppercase}
+.topbar nav{display:flex;width:auto;height:100%;align-items:center;justify-content:flex-end;gap:clamp(14px,4vw,58px);flex-wrap:nowrap;padding:0;background:transparent;border:0;backdrop-filter:none}
+.topbar nav a{height:100%;display:flex;align-items:center;text-decoration:none;color:#e1d8ce;font-size:.92rem;padding:0 8px;border-bottom:2px solid transparent;font-family:Georgia,serif;letter-spacing:0;text-transform:none}
+.topbar nav a.active{color:#e6a18b;border-color:#a51e2b}
+.topbar nav a:hover{color:#efb49c}
+@media(max-width:720px){
+ .nav-shell{width:100%;margin:0 auto;padding:8px}
+ .topbar{height:auto;min-height:54px;flex-wrap:wrap;gap:8px;padding:8px}
+ .brandmark{min-width:0}
+ .topbar nav{width:100%;justify-content:space-between;gap:4px;height:36px}
+ .topbar nav a{font-size:.68rem;padding:0 4px}
+}
 </style>
 </head>
 <body>
+<div class="page-shell nav-shell">
 <header class="topbar">
-<a class="brandmark" href="../" aria-label="Accueil Varkheon"><span class="flame">♨</span><span><span class="brandname">VARKHEON</span><span class="brandtag">Les Veilleurs de la Flamme</span></span></a>
+<a class="brandmark" href="../bande-annonce/" aria-label="Varkheon accueil" style="text-decoration:none"><span class="flame">♨</span><span><span class="brandname">VARKHEON</span><span class="brandtag">Les Veilleurs de la Flamme</span></span></a>
 <nav aria-label="Navigation principale">
 <a href="../bande-annonce/">Voix Off</a><a href="../chroniques/">Histoire</a><a class="active" href="./">Chroniques de Varkheon</a>
 </nav>
 </header>
+</div>
 <main class="shell">
 <header class="pagehead">
 <div class="kicker">Livre des Veilles · Archives vivantes</div>
